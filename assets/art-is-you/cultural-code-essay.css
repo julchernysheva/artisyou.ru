@@ -7,3 +7,13 @@ body.cultural-code-essay{margin:0;font-family:var(--font-primary,'Source Sans 3'
 .cultural-code-essay .timeline-embed__frame{display:block;width:100%;height:760px;border:1px solid var(--rule,#b8b1a8);background:var(--surface,#efefea)}
 .cultural-code-essay .evidence-open{display:table;margin:0 0 16px;font:13px/18px var(--font-mono,'PT Mono'),monospace;color:var(--ui-accent,#064cff);text-underline-offset:4px}
 @media(max-width:768px){.cultural-code-essay figcaption{padding-inline:0}.cultural-code-essay .timeline-embed{margin:48px 20px}.cultural-code-essay .timeline-embed__frame{height:620px}.cultural-code-essay .evidence-open{min-height:44px;display:flex;align-items:center;width:fit-content;gap:6px;margin-bottom:8px}}
+
+/* Title and source-based illustration in the opening view. */
+.cultural-code-essay .article-title-subline{display:block;margin-top:16px;font-size:32px;line-height:36px;letter-spacing:-.32px}
+.cultural-code-essay .ay-essay__header h1{grid-column:1/8;grid-row:2}
+.cultural-code-essay .ay-essay__header .ay-essay__lead{grid-column:1/8;grid-row:3;align-self:start;max-width:34ch}
+.cultural-code-essay .ay-essay__header .ay-essay__byline{grid-column:1/8;grid-row:4;margin-top:0}
+.cultural-code-essay .article-hero-art{grid-column:9/-1;grid-row:2/5;margin:0;align-self:center}
+.cultural-code-essay .article-hero-art img{width:100%;height:auto;max-height:440px;object-fit:contain}
+.cultural-code-essay .article-hero-art figcaption{max-width:360px;padding:0;margin:16px auto 0;font-size:12px;line-height:16px;color:var(--muted)}
+@media(max-width:900px){.cultural-code-essay .ay-essay__header h1,.cultural-code-essay .ay-essay__header .ay-essay__lead,.cultural-code-essay .ay-essay__header .ay-essay__byline{grid-column:1/-1}.cultural-code-essay .ay-essay__header .ay-essay__lead{margin-top:0}.cultural-code-essay .article-hero-art{grid-column:1/-1;grid-row:5}.cultural-code-essay .article-hero-art img{max-height:360px}.cultural-code-essay .article-title-subline{font-size:24px;line-height:30px;margin-top:12px}}
