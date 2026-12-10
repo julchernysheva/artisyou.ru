@@ -32,9 +32,33 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;co
 let x0=null;document.querySelector('.stage').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});document.querySelector('.stage').addEventListener('touchend',e=>{if(x0===null||stage.classList.contains('zoomed'))return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)show(current-Math.sign(dx));x0=null},{passive:true});
 
 const hoverBox=document.querySelector('.hover-preview'), page=document.querySelector('.page');
-const zones={2:[[10,19,32,65]],3:[[70,19,25,30]],11:[[4,16,19,21],[4,39,19,20],[4,62,19,20]],12:[[4,19,19,21],[4,42,19,21],[4,65,19,21]],13:[[4,19,19,21],[4,42,19,21],[4,65,19,21]],14:[[4,19,19,21],[4,42,19,21],[4,65,19,21]],15:[],16:[],17:[[46,16,50,64]],18:[[22,15,17,30],[42,15,17,30],[64,15,27,30],[22,51,17,30],[42,51,17,30],[64,51,27,30]],19:[[3,20,53,64]],20:[[3,15,40,34],[3,52,40,34]],21:[[3,27,59,51],[67,16,26,32],[67,50,26,32]],24:[[14,18,57,51]],25:[[60,21,35,38]]};
+const zones={
+1:[[48,7,48,36],[59,42,30,53]],
+2:[[8,17,34,67]],
+3:[[69,20,27,25]],
+6:[[3,18,26,22],[3,40,26,22],[3,63,26,24]],
+7:[[37,69,7,13]],
+8:[[38,71,8,11],[38,84,8,12]],
+10:[[3,22,27,13],[3,35,27,13],[3,48,27,13],[3,61,27,13],[3,74,27,13]],
+11:[[4,16,19,21],[25,16,14,21],[4,39,19,20],[25,39,14,20],[4,62,19,20],[25,62,14,20]],
+12:[[4,19,19,21],[25,19,14,21],[4,42,19,21],[25,42,14,21],[4,65,19,21],[25,65,14,21]],
+13:[[4,19,19,21],[25,19,14,21],[4,42,19,21],[25,42,14,21],[4,65,19,21],[25,65,14,21]],
+14:[[4,19,19,21],[25,19,14,21],[4,42,19,21],[25,42,14,21],[4,65,19,21],[25,65,14,21]],
+15:[],16:[],17:[[46,16,50,64]],
+18:[[22,15,17,30],[42,15,17,30],[64,15,27,30],[22,51,17,30],[42,51,17,30],[64,51,27,30]],
+19:[[3,20,53,64],[60,22,14,28],[60,54,14,28]],
+20:[[3,15,40,34],[45,15,15,34],[3,52,40,34],[45,52,15,34]],
+21:[[67,16,26,32],[67,50,26,32]],
+22:[[78,25,9,7],[78,33,9,7],[78,41,9,7],[78,49,9,7],[78,57,9,7]],
+23:[[3,17,28,16],[3,34,28,16],[3,51,28,16],[3,68,28,16]],
+24:[[3,19,9,16],[3,37,9,16],[3,55,9,16],[14,20,53,50],[3,73,17,18],[24,73,17,18],[44,73,17,18]],
+25:[[65,23,30,37]],
+27:[[3,23,20,20],[37,23,18,20],[70,23,20,20]],
+30:[[50,20,13,26],[65,20,13,26],[81,20,13,26]],
+28:[[3,16,27,13],[3,29,27,13],[3,42,27,13],[3,55,27,13],[3,68,27,13]]};
 for(const n of [15,16])for(const y of [22,52])for(const x of [13,27,41,56,70,84])zones[n].push([x,y,13,16]);
-function makeHoverPictures(){page.querySelectorAll('.hover-picture').forEach(e=>e.remove());for(const [x,y,w,h] of (zones[current+1]||[])){const box=document.createElement('a');box.className='hover-picture';const src=(slides[current].links||[]).find(([u,l,t,ww,hh])=>x+w/2>=l&&x+w/2<=l+ww&&y+h/2>=t&&y+h/2<=t+hh);box.href=src?src[0]:'#slide-'+(current+1);if(src){box.target='_blank';box.rel='noopener'}box.setAttribute('aria-label',src?'Изображение и ссылка на источник':'Изображение');box.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%;background-image:url("${picture.src}");background-size:${10000/w}% ${10000/h}%;background-position:${x/(100-w)*100}% ${y/(100-h)*100}%;`;if(!src)box.addEventListener('click',e=>e.preventDefault());page.append(box)}}
+for(const [row,count] of [[0,10],[1,10],[2,10],[3,7]])for(let col=0;col<count;col++)zones[21].push([3.3+col*5.94,27.1+row*12.7,5.75,12.2]);
+function makeHoverPictures(){page.querySelectorAll('.hover-picture').forEach(e=>e.remove());for(const [x,y,w,h] of (zones[current+1]||[])){const box=document.createElement('a');box.className='hover-picture';const src=(slides[current].links||[]).find(([u,l,t,ww,hh])=>x+w/2>=l&&x+w/2<=l+ww&&y+h/2>=t&&y+h/2<=t+hh);box.href=src?src[0]:'#slide-'+(current+1);if(src){box.target='_blank';box.rel='noopener'}box.setAttribute('aria-label',src?'Изображение и ссылка на источник':'Изображение');box.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%;transform-origin:${x<18?'left':x+w>82?'right':'center'} ${y<18?'top':y+h>82?'bottom':'center'};background-image:url("${picture.src}");background-size:${10000/w}% ${10000/h}%;background-position:${x/(100-w)*100}% ${y/(100-h)*100}%;`;if(!src)box.addEventListener('click',e=>e.preventDefault());page.append(box)}}
 const originalShow=show;show=function(n){originalShow(n);makeHoverPictures()};
 
 show((Number(location.hash.replace('#slide-',''))||1)-1);
