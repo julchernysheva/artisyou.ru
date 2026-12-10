@@ -8,7 +8,7 @@
 
 .viewer{min-width:0;grid-template-columns:minmax(0,1fr)}.stage{min-width:0}.bar{min-width:0;overflow-x:auto;justify-content:flex-start}.stage.zoomed {overflow:auto;display:block;padding:16px;touch-action:pan-x pan-y}.stage.zoomed .page {width:200%;max-width:none}.stage.zoomed #links {pointer-events:none}.stage.zoomed .page img {object-fit:contain} @media(max-width:700px){.stage.zoomed .page{width:260%}}
 
-.hover-picture{position:absolute;z-index:5;display:block;background-repeat:no-repeat;transform-origin:center;transition:transform .18s ease,box-shadow .18s ease;cursor:zoom-in}.hover-picture:hover,.hover-picture:focus-visible{z-index:20;transform:scale(2.4);box-shadow:0 6px 24px #0008;outline:2px solid white}.hover-preview{position:absolute;z-index:12;display:none;pointer-events:none;border:3px solid white;box-shadow:0 6px 25px #0007;background-repeat:no-repeat;background-color:white;width:38%;aspect-ratio:4/3}
+.hover-picture{position:absolute;z-index:5;display:block;background-repeat:no-repeat;transform-origin:center;transition:transform .18s ease,box-shadow .18s ease;cursor:zoom-in}.hover-picture:hover,.hover-picture:focus-visible{z-index:20;transform:scale(var(--hover-scale,2.4));box-shadow:0 6px 24px #0008;outline:2px solid white}.hover-preview{position:absolute;z-index:12;display:none;pointer-events:none;border:3px solid white;box-shadow:0 6px 25px #0007;background-repeat:no-repeat;background-color:white;width:38%;aspect-ratio:4/3}
 </style>
 <main class="viewer">
   <section class="stage" aria-label="Презентация"><div class="page"><img id="slide" alt=""><div id="links"></div><div class="hover-preview" aria-hidden="true"></div><iframe id="interactive-slide" title="Распространение технологий" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff" hidden></iframe></div></section>
@@ -34,10 +34,11 @@ let x0=null;document.querySelector('.stage').addEventListener('touchstart',e=>x0
 const hoverBox=document.querySelector('.hover-preview'), page=document.querySelector('.page');
 const zones={
 1:[[48,7,48,36],[59,42,30,53]],
-2:[[8,17,34,67]],
 3:[[69,20,27,25]],
+4:[[4,54,4,8],[51,54,4,8]],
+5:[[13,27,68,55]],
 6:[[3,18,26,22],[3,40,26,22],[3,63,26,24]],
-7:[[37,69,7,13]],
+7:[[28,70,7,12]],
 8:[[38,71,8,11],[38,84,8,12]],
 10:[[3,22,27,13],[3,35,27,13],[3,48,27,13],[3,61,27,13],[3,74,27,13]],
 11:[[4,16,19,21],[25,16,14,21],[4,39,19,20],[25,39,14,20],[4,62,19,20],[25,62,14,20]],
@@ -53,12 +54,13 @@ const zones={
 23:[[3,17,28,16],[3,34,28,16],[3,51,28,16],[3,68,28,16]],
 24:[[3,19,9,16],[3,37,9,16],[3,55,9,16],[14,20,53,50],[3,73,17,18],[24,73,17,18],[44,73,17,18]],
 25:[[65,23,30,37]],
+26:[[2,17,23,65],[26,17,23,65],[50,17,23,65],[74,17,23,65]],
 27:[[3,23,20,20],[37,23,18,20],[70,23,20,20]],
 30:[[50,20,13,26],[65,20,13,26],[81,20,13,26]],
 28:[[3,16,27,13],[3,29,27,13],[3,42,27,13],[3,55,27,13],[3,68,27,13]]};
 for(const n of [15,16])for(const y of [22,52])for(const x of [13,27,41,56,70,84])zones[n].push([x,y,13,16]);
 for(const [row,count] of [[0,10],[1,10],[2,10],[3,7]])for(let col=0;col<count;col++)zones[21].push([3.3+col*5.94,27.1+row*12.7,5.75,12.2]);
-function makeHoverPictures(){page.querySelectorAll('.hover-picture').forEach(e=>e.remove());for(const [x,y,w,h] of (zones[current+1]||[])){const box=document.createElement('a');box.className='hover-picture';const src=(slides[current].links||[]).find(([u,l,t,ww,hh])=>x+w/2>=l&&x+w/2<=l+ww&&y+h/2>=t&&y+h/2<=t+hh);box.href=src?src[0]:'#slide-'+(current+1);if(src){box.target='_blank';box.rel='noopener'}box.setAttribute('aria-label',src?'Изображение и ссылка на источник':'Изображение');box.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%;transform-origin:${x<18?'left':x+w>82?'right':'center'} ${y<18?'top':y+h>82?'bottom':'center'};background-image:url("${picture.src}");background-size:${10000/w}% ${10000/h}%;background-position:${x/(100-w)*100}% ${y/(100-h)*100}%;`;if(!src)box.addEventListener('click',e=>e.preventDefault());page.append(box)}}
+function makeHoverPictures(){page.querySelectorAll('.hover-picture').forEach(e=>e.remove());for(const [x,y,w,h] of (zones[current+1]||[])){const box=document.createElement('a');box.className='hover-picture';const src=(slides[current].links||[]).find(([u,l,t,ww,hh])=>x+w/2>=l&&x+w/2<=l+ww&&y+h/2>=t&&y+h/2<=t+hh);box.href=src?src[0]:'#slide-'+(current+1);if(src){box.target='_blank';box.rel='noopener'}box.setAttribute('aria-label',src?'Изображение и ссылка на источник':'Изображение');box.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%;--hover-scale:${Math.min(2.4,90/w,80/h)};transform-origin:${x<18?'left':x+w>82?'right':'center'} ${y<18?'top':y+h>82?'bottom':'center'};background-image:url("${picture.src}");background-size:${10000/w}% ${10000/h}%;background-position:${x/(100-w)*100}% ${y/(100-h)*100}%;`;if(!src)box.addEventListener('click',e=>e.preventDefault());page.append(box)}}
 const originalShow=show;show=function(n){originalShow(n);makeHoverPictures()};
 
 show((Number(location.hash.replace('#slide-',''))||1)-1);
