@@ -8249,3 +8249,12 @@ const recommendationLabelObserver=new MutationObserver(schedule2dRecommendationL
 observe2dLabelLayout()
 window.addEventListener("resize",schedule2dRecommendationLabel)
 schedule2dRecommendationLabel()
+
+/* Shared analytics: initialise once per top-level public page. */
+(function () {
+  if (document.querySelector('script[data-ay-analytics]')) return;
+  var script = document.createElement('script');
+  script.src = '/assets/art-is-you/analytics.js?v=20261212-1';
+  script.dataset.ayAnalytics = '';
+  document.head.appendChild(script);
+})();
