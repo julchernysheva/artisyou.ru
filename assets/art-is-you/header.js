@@ -310,3 +310,12 @@
   if (!customElements.get('art-is-you-header')) customElements.define('art-is-you-header', ArtIsYouHeader);
 })();
 
+
+/* Shared analytics: initialise once per top-level public page. */
+(function () {
+  if (document.querySelector('script[data-ay-analytics]')) return;
+  var script = document.createElement('script');
+  script.src = '/assets/art-is-you/analytics.js?v=20261212-1';
+  script.dataset.ayAnalytics = '';
+  document.head.appendChild(script);
+})();
