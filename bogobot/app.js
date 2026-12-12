@@ -6006,6 +6006,23 @@ function renderReader() {
     experiment.append(link)
     contentEnd.after(experiment)
   }
+  // Optional 3D study: isolated from graph, Reader text and discovery state.
+  document.getElementById("protoagentsExperience")?.remove()
+  if(n.id==="PROTO_AGENTS"){
+    const entry=document.createElement("section")
+    entry.id="protoagentsExperience"
+    entry.className="support-links"
+    const link=document.createElement("a")
+    link.className="support-link"
+    link.href="/projects/godbot/protoagents.html"
+    link.target="_blank"
+    link.rel="noopener"
+    link.textContent="Открыть 3D-пространство ↗"
+    link.setAttribute("aria-label","Открыть 3D-пространство праагентов в новой вкладке")
+    entry.append(link)
+    const figure=document.getElementById("archiveObject")
+    ;(figure&&!figure.hidden?figure:contentEnd).after(entry)
+  }
   const footer=ensureReaderFooter()
   renderClusterNavigation(n)
   renderHistoryNavigation(n)
