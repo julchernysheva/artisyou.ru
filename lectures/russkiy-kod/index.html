@@ -1,11 +1,36 @@
 <!doctype html>
-<html lang="ru">
-<head>
+<html lang="ru"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Русский код</title>
-<link rel="canonical" href="https://artisyou.ru/lectures/russkiy-kod/">
-<script defer src="./load-presentation.js?v=20261212-1"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Русский код — ART.IS.YOU</title>
+<link rel="stylesheet" href="/assets/art-is-you/desktop-baseline.css">
+<link rel="stylesheet" href="/assets/art-is-you/desktop-grid.css">
+<link rel="stylesheet" href="/assets/art-is-you/footer.css">
+<link rel="stylesheet" href="/lectures/lectures.css">
+<script defer src="/assets/art-is-you/header.js"></script>
+<script defer src="/assets/art-is-you/footer.js"></script>
 </head>
-<body><p role="status">Открывается презентация…</p></body>
-</html>
+<body class="ay-system-page reader">
+<art-is-you-header></art-is-you-header>
+<main class="lecture-shell ay-page-shell">
+<div class="lecture-heading"><a href="/lectures/">← Лекции</a><h1>Русский код</h1></div>
+<iframe title="Русский код" allowfullscreen></iframe>
+<script>
+const viewer = document.querySelector('iframe');
+viewer.src = 'index-viewer.html' + location.search + location.hash;
+viewer.addEventListener('load', () => {
+  const win = viewer.contentWindow;
+  const sync = () => {
+    if (win.location.hash !== location.hash)
+      history.replaceState(null, '', location.pathname + location.search + win.location.hash);
+  };
+  win.addEventListener('hashchange', sync);
+  const replace = win.history.replaceState.bind(win.history);
+  win.history.replaceState = (...args) => { replace(...args); sync(); };
+  sync();
+  if (!location.hash || location.hash.startsWith('#slide-')) viewer.focus({preventScroll:true});
+});
+</script>
+</main>
+<footer class="ay-site-footer"></footer>
+</body></html>
