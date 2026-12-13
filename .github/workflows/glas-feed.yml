@@ -1,0 +1,38 @@
+name: Refresh GLAS poems
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/glas_feed.py', '.github/workflows/glas-feed.yml']
+permissions:
+  contents: write
+concurrency: glas-feed
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/glas_feed.py
+          sparse-checkout-cone-mode: false
+      - name: Publish changed poems on the data branch
+        run: |
+          set -eo pipefail
+          curl -fsSL --retry 2 --max-time 30 https://t.me/s/bogobot_updates |
+            python3 scripts/glas_feed.py > "$RUNNER_TEMP/glas-feed.json"
+          # Keep scheduled data updates out of the Pages source branch.
+          parents=()
+          if git ls-remote --exit-code origin refs/heads/glas-feed; then
+            git fetch --depth=1 origin refs/heads/glas-feed
+            parents=(-p FETCH_HEAD)
+          fi
+          blob=$(git hash-object -w "$RUNNER_TEMP/glas-feed.json")
+          tree=$(printf '100644 blob %s\tglas-feed.json\n' "$blob" | git mktree)
+          if [[ ${#parents[@]} -gt 0 && "$tree" == "$(git rev-parse 'FETCH_HEAD^{tree}')" ]]; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m 'Update GLAS poems')
+          git push origin "$commit:refs/heads/glas-feed"

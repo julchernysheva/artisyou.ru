@@ -39,7 +39,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=r2-polish" />
+    <link rel="stylesheet" href="styles.css?v=glas-feed-1" />
   <script defer src="/assets/art-is-you/analytics.js?v=20261212-1" data-ay-analytics></script></head>
   <body>
     <div class="boot" id="boot">
@@ -288,7 +288,20 @@
       <form class="bogobot-dialogue is-closed" id="bogobotDialogue" autocomplete="off" data-panel="expanded" data-answer-view="compact" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="GLAS">
         <button type="button" class="bogobot-dialogue-close" id="bogobotDialogueClose" aria-label="Закрыть ГЛАС">ЗАКРЫТЬ ×</button>
         <button type="button" class="bogobot-dialogue-toggle" id="bogobotDialogueToggle" aria-expanded="true">СПРОСИТЬ БОГОБОТА…</button>
-        <div class="bogobot-dialogue-body" id="bogobotDialogueBody">
+        <section id="glasPoems" aria-label="бес(человечное) ХОККУ">
+          <div class="verse" aria-live="polite">
+            <div class="tag">&lt;haiku <span>id=</span><a target="_blank" rel="noopener noreferrer"></a>&gt;</div>
+            <p></p>
+            <div class="tag">&lt;/haiku&gt;</div>
+          </div>
+          <div class="poem-nav">
+            <a href="https://t.me/bogobot_updates" target="_blank" rel="noopener noreferrer">@bogobot_updates ↗</a>
+            <button type="button" aria-label="Новее" disabled>←</button>
+            <output></output>
+            <button type="button" aria-label="Раньше" disabled>→</button>
+          </div>
+        </section>
+        <div class="bogobot-dialogue-body" id="bogobotDialogueBody" inert>
           <label for="bogobotQuestion">СПРОСИТЬ БОГОБОТА…</label>
           <div class="bogobot-dialogue-input">
             <input id="bogobotQuestion" type="text" placeholder="Что такое Великая Ошибка?" aria-describedby="bogobotDialogueState" />
@@ -335,6 +348,7 @@
       </form>
     </dialog>
 
-  <script type="module" src="app.js?v=r2-polish"></script>
+  <script type="module" src="glas-feed.js"></script>
+  <script type="module" src="app.js?v=glas-feed-1"></script>
   </body>
 </html>
