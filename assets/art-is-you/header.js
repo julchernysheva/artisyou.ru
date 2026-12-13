@@ -121,6 +121,7 @@
                 <li>${familyLink('/research/interview/', 'Интервью', '/research/interview/')}</li>
               </ul>
             </li>
+            <li class="ay-desktop-header__item${isSectionCurrent(['/lectures/']) ? ' is-current' : ''}">${familyLink('/lectures/', '<span class="ay-desktop-header__toplink">Лекции</span>', '/lectures/')}</li>
             <li class="ay-desktop-header__item${aboutCurrent ? ' is-current' : ''}">${familyLink('/about/', '<span class="ay-desktop-header__toplink">Обо мне</span>', '/about/')}</li>
           </ul>
         </nav>
