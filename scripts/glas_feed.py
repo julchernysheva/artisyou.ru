@@ -16,7 +16,7 @@ class Feed(HTMLParser):
         attrs = dict(attrs)
         classes = attrs.get("class", "").split()
         if "data-post" in attrs:
-            match = re.fullmatch(r"bogobot_updates/([0-9]+)", attrs["data-post"])
+            match = re.fullmatch(r"bogobot_hokku/([0-9]+)", attrs["data-post"])
             self.post = int(match[1]) if match and "service_message" not in classes else None
             self.depth = 0
         if self.depth:
