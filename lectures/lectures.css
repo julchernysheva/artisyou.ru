@@ -1,0 +1,31 @@
+body.ay-system-page{margin:0;background:var(--surface);color:var(--ink);font:400 18px/1.35 'Source Sans 3',sans-serif}
+.lecture-shell{--ay-page-gutter:32px;min-height:calc(100svh - 66px);padding-bottom:64px}
+.lecture-shell :is(h1,h2,p){margin:0;color:var(--ink);font-family:inherit;font-weight:400}
+.lecture-shell h1{font-size:64px;line-height:.98;letter-spacing:-.045em;padding:56px 0 64px}
+.lecture-shell article{display:grid;grid-template-columns:12% 58% 30%;border-top:1px solid var(--rule);padding:36px 0;min-height:190px;box-sizing:border-box}
+.lecture-shell h2{font-size:clamp(36px,4vw,60px);letter-spacing:-.04em;line-height:1.04}
+.lecture-shell small{font:14px 'PT Mono',monospace;padding-top:7px}
+.lecture-shell p{max-width:25em;text-wrap:balance;margin-top:16px}
+.lecture-shell aside{display:flex;flex-direction:column;align-items:flex-start}
+.lecture-shell a{color:var(--ui-accent);padding:9px 0;text-decoration:none}
+.lecture-shell a:hover{text-decoration:underline}
+.reader .lecture-shell{padding-bottom:0}
+.lecture-heading{display:flex;align-items:center;gap:32px;min-height:64px;border-bottom:1px solid var(--rule)}
+.lecture-heading h1{padding:0;font-size:28px;letter-spacing:-.03em}
+.lecture-heading a{white-space:nowrap}
+.reader iframe{display:block;width:100%;height:calc(100dvh - 131px);min-height:360px;border:0}
+.reader iframe:fullscreen{height:100%;width:100%}
+@media(max-width:900px){
+.lecture-shell{--ay-page-gutter:20px;font-size:17px}
+.lecture-shell>h1{font-size:48px;padding:36px 0}
+.lecture-shell article{display:block;padding:24px 0}
+.lecture-shell h2{margin-top:16px}
+.lecture-shell aside{margin-top:12px}
+.lecture-heading{gap:16px}
+.lecture-heading h1{font-size:21px}
+.reader iframe{width:calc(100% + 40px);margin-inline:-20px}
+}
+@media(max-width:700px) and (orientation:portrait){
+.reader .lecture-shell{min-height:0}
+.reader iframe:not([title*="Таймлайн"]):not(:fullscreen){height:calc(56.25vw + 140px);min-height:340px}
+}
