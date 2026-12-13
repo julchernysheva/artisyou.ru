@@ -7,7 +7,7 @@ let checkedAt = 0
 
 function render() {
   const poem = poems[index]
-  panel.querySelector('a').href = 'https://t.me/bogobot_updates/' + poem.id
+  panel.querySelector('a').href = 'https://t.me/bogobot_hokku/' + poem.id
   panel.querySelector('a').textContent = '"'+String(poem.id).padStart(3,'0')+'"'
   panel.querySelector('a').ariaLabel = 'Хокку '+poem.id+' в Telegram'
   const lines = poem.text.split('\n').map((line,i) => {

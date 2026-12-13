@@ -21,7 +21,7 @@ jobs:
       - name: Publish changed poems on the data branch
         run: |
           set -eo pipefail
-          curl -fsSL --retry 2 --max-time 30 https://t.me/s/bogobot_updates |
+          curl -fsSL --retry 2 --max-time 30 https://t.me/s/bogobot_hokku |
             python3 scripts/glas_feed.py > "$RUNNER_TEMP/glas-feed.json"
           # Keep scheduled data updates out of the Pages source branch.
           parents=()
