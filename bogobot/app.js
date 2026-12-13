@@ -3204,7 +3204,7 @@ function glasFallbackFocusTarget() {
   return $("#surface3d")||$("#clusterNav button")||$("#app")
 }
 function focusGlasTarget() {
-  const target=$("#bogobotQuestion")||$("#bogobotDialogueClose")
+  const target=$("#glasPoems .poem-nav a")||$("#bogobotDialogueClose")
   requestAnimationFrame(()=>target?.focus({preventScroll:true}))
 }
 function setGlasBackgroundInert(open) {

@@ -6520,3 +6520,26 @@ body.glas-open .app .bogobot-node-context { font-size: max(11px, var(--type-meta
     animation: none !important; transition: none !important;
   }
 }
+
+/* GLAS — poetry only. Keep the legacy dialogue hooks inert. */
+#bogobotDialogueBody, #bogobotDialogueToggle { display: none !important; }
+body.glas-open #bogobotDialogue::before { content: "GLAS / бес(человечное) ХОККУ"; font: 500 11px/1 var(--mono); letter-spacing: .02em; }
+body.glas-open #bogobotDialogue { width: min(510px, calc(100vw - 32px)); max-width: none; }
+#glasPoems { background: rgba(0,0,0,.84); font: 400 14px/1.5 var(--mono); overflow: auto; }
+#glasPoems .verse { padding: 28px 2px; }
+#glasPoems .tag, #glasPoems small { color: var(--signal-primary); }
+#glasPoems .tag span { color: var(--text-dark-secondary); }
+#glasPoems .tag a { color: #96acff; }
+#glasPoems p { margin: 14px 0 14px 1.3em; font: 400 clamp(13px,3.8vw,20px)/1.8 var(--mono); color: white; }
+#glasPoems p span { display: block; overflow-wrap: anywhere; }
+#glasPoems small { font: 400 .72em var(--mono); }
+#glasPoems .poem-nav { display: flex; align-items: center; border-top: 1px solid var(--rule-dark); }
+#glasPoems a { color: var(--signal-primary); text-decoration: underline; text-underline-offset: 3px; }
+#glasPoems .poem-nav a { margin-right: auto; font-size: 12px; padding: 12px 2px; }
+#glasPoems button { background: transparent; color: white; border: 0; cursor: pointer; font: 20px var(--mono); width: 44px; height: 44px; }
+#glasPoems button:hover, #glasPoems a:hover { color: #96acff; }
+#glasPoems output { color: var(--text-dark-secondary); font: 12px var(--mono); }
+@media (max-width: 360px) {
+  body.glas-open #bogobotDialogue::before { font-size: 9px; }
+  #glasPoems .poem-nav a { font-size: 11px; }
+}
