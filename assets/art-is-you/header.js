@@ -25,7 +25,8 @@
     { key: 'field', index: '03', title: 'Полевые исследования', menuLabel: 'Полевые исследования', type: 'FIELD METHODS', href: '/research/lab/' },
     { key: 'protoarchive', index: '04', title: 'Преархив', menuLabel: 'Преархив', type: 'MEMORY & EVIDENCE', href: '/protoarchive/' },
     { key: 'bioart', index: '05', title: 'Живое как медиум', menuLabel: 'Живое как медиум', type: 'LIVING SYSTEMS', href: '/research/russian-bioart-history/' },
-    { key: 'artakt-language', index: '06', title: 'АртАкт. Слова', menuLabel: 'АртАкт. Слова', type: 'LANGUAGE ATLAS', href: '/research/artakt-language/' }
+    { key: 'artakt-language', index: '06', title: 'АртАкт. Слова', menuLabel: 'АртАкт. Слова', type: 'LANGUAGE ATLAS', href: '/research/artakt-language/' },
+    { key: 'quantum', index: '07', title: 'Квантовая запутанность', menuLabel: 'Квантовая запутанность', type: 'QUANTUM TECHNOLOGIES', href: '/research/quantum-technologies/' }
   ]);
   window.ART_IS_YOU_RESEARCH_NAVIGATION = researchNavigation;
   const researchDetailPaths = researchNavigation.slice(1).map((item) => item.href);
