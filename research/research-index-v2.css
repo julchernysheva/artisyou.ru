@@ -32,7 +32,7 @@ html,body{margin:0;background:var(--rp-bg);color:var(--rp-text);overflow-x:hidde
 .rp-media{margin:auto 0 0;max-width:100%;border-top:1px solid var(--rp-line);padding-top:18px}.rp-media img{display:block;width:100%;max-height:330px;object-fit:contain;object-position:left center}.rp-media figcaption{margin-top:9px;font-size:13px;line-height:18px;color:var(--rp-muted)}.rp-ri-evidence{position:relative;aspect-ratio:1066 / 690;overflow:hidden;background:var(--surface)}.rp-ri-evidence img{position:absolute;top:-19.2%;left:0;width:135.1%;max-width:none!important;height:auto;max-height:none!important;object-fit:initial!important;object-position:initial!important}
 .rp-quantum-diagram{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rp-quantum-diagram span{min-height:90px;padding:13px;border:1px solid var(--rp-line);font-size:13px;line-height:18px;text-transform:uppercase}.rp-quantum-diagram strong{display:block;margin-top:12px;font-size:28px;line-height:30px}
 .rp-atlas{margin-top:112px;padding-top:0;border-top:1px solid var(--rp-line);scroll-margin-top:160px}
-.rp-atlas-header{display:flex;justify-content:space-between;gap:32px;align-items:end}.rp-atlas-header>div{flex:1}.rp-atlas h2{max-width:18ch;margin:40px 0 0;font-size:40px;line-height:44px;font-weight:500;letter-spacing:-.035em;text-transform:uppercase}.rp-atlas-reset{min-height:44px;padding:0 0 0 24px;border:0;background:transparent;color:var(--rp-blue);font:600 13px/18px inherit;letter-spacing:.035em;text-transform:uppercase;cursor:pointer}.rp-atlas-reset:focus-visible{outline:2px solid var(--rp-blue)}
+.rp-atlas-header{display:flex;justify-content:space-between;gap:32px;align-items:end}.rp-atlas-header>div{flex:1}.rp-atlas h2{max-width:18ch;margin:40px 0 0;font-size:40px;line-height:44px;font-weight:500;letter-spacing:-.035em;text-transform:uppercase}.rp-atlas-reset{min-height:44px;padding:0 0 0 24px;border:0;background:transparent;color:var(--rp-blue);font:600 13px/18px "Source Sans 3",sans-serif;letter-spacing:.035em;text-transform:uppercase;cursor:pointer}.rp-atlas-reset:focus-visible{outline:2px solid var(--rp-blue)}
 .rp-atlas-lead{max-width:54ch;margin:24px 0 42px;font-size:17px;line-height:25px}
 .rp-atlas-scroll{overflow-x:auto;overscroll-behavior-inline:contain;touch-action:pan-x pan-y;border-top:1px solid var(--rp-line);border-bottom:1px solid var(--rp-line)}
 .rp-atlas-scroll:focus-visible{outline:2px solid var(--rp-blue);outline-offset:2px}.rp-atlas-canvas{display:block;width:100%;min-width:980px;height:auto}
@@ -61,3 +61,16 @@ html,body{margin:0;background:var(--rp-bg);color:var(--rp-text);overflow-x:hidde
 @media(max-width:720px){
   .rp-ri-evidence img{inset:0;width:100%}
 }
+
+.rg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+#rg-map{width:100%;aspect-ratio:1;max-width:560px;justify-self:center}
+#rg-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+#research-prototype #rg-list button{border:0;border-top:1px solid var(--rp-line);padding:12px 0;min-height:44px;background:transparent;text-align:left;color:var(--rp-text);font-size:17px;cursor:pointer}
+#research-prototype #rg-list button:is(:hover,[aria-pressed=true]),#rg-links a{color:var(--rp-blue)}
+#rg-links{border-top:1px solid var(--rp-line);font-size:16px;line-height:1.4}
+#rg-links p{margin:12px 0}
+#rg-map[hidden]+div{grid-column:1/-1}
+@media(max-width:850px){.rg-grid{grid-template-columns:1fr;gap:20px}}
+@media(max-width:520px){#rg-list{grid-template-columns:1fr}}
+.rg-grid>*{min-width:0}
+#rg-map{min-width:0;overflow:hidden}
