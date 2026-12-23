@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Человек и интеллектуальный партнёр — ART.IS.YOU</title>
+<meta name="description" content="Интерактивные исследовательские карты Human–Technology Research: интеллектуальное партнёрство и самостоятельность мышления.">
+<link rel="stylesheet" href="/assets/art-is-you/design-tokens.css">
+<link rel="stylesheet" href="/assets/art-is-you/desktop-baseline.css">
+<link rel="stylesheet" href="/assets/art-is-you/font-contract.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@6/dist/echarts.min.js"></script>
+<style>
+:root{--map-paper:#efefea;--map-ink:#2c2927;--map-muted:#695e58;--map-blue:#064cff;--map-rule:#b8b1a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--map-paper);color:var(--map-ink);font-family:'Source Sans 3',sans-serif}
+main{width:min(1440px,100%);margin:0 auto;padding:32px 40px 32px}
+.kicker,.meta,.source{font:400 11px/1.5 'PT Mono',monospace;color:var(--map-muted)}
+h1{font:400 clamp(36px,4.4vw,60px)/1 'Source Sans 3',sans-serif;letter-spacing:-.04em;margin:10px 0 25px}
+.research-lead{max-width:970px;font:400 clamp(17px,1.35vw,20px)/1.4 "Source Sans 3",sans-serif;margin:-12px 0 25px;color:var(--map-ink)}
+.daynav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--map-rule);border-bottom:1px solid var(--map-rule);margin-bottom:20px}
+.daynav button{background:none;border:0;border-bottom:3px solid transparent;text-align:left;padding:14px 18px 12px 0;color:var(--map-muted);font:600 16px/1.2 'Source Sans 3',sans-serif;cursor:pointer}
+.daynav button+button{padding-left:20px;border-left:1px solid var(--map-rule)}
+.daynav button[aria-pressed=true]{color:var(--map-blue);border-bottom-color:var(--map-blue)}
+.daynav small{display:block;font:400 10px/1.4 'PT Mono',monospace;margin-bottom:4px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start;border-bottom:1px solid var(--map-rule);padding:0 0 18px}
+.sidebar{border-right:1px solid var(--map-rule);padding:0 22px 0 0;min-width:0}
+.sidebar h2{font-size:14px;font-weight:600;margin:0 0 8px}
+#concepts{display:flex;flex-direction:column}
+#concepts button{appearance:none;display:flex;align-items:center;gap:10px;text-align:left;background:transparent;border:0;border-top:1px solid var(--map-rule);color:var(--map-ink);padding:9px 5px 9px 0;font:400 15px/1.2 'Source Sans 3',sans-serif;cursor:pointer;min-height:44px}
+#concepts button:last-child{border-bottom:1px solid var(--map-rule)}
+#concepts button:hover,#concepts button[aria-pressed=true]{color:var(--map-blue)}
+#concepts button .dot,.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+#concepts button .label{flex:1}
+#concepts button .chev{color:var(--map-muted);font-size:17px}
+#concepts button:focus-visible,.daynav button:focus-visible,.popup button:focus-visible{outline:2px solid var(--map-blue);outline-offset:3px}
+.graph-main{min-width:0}
+.graph-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.graph-head h2{font-size:18px;font-weight:600;margin:0}
+#graph{width:100%;height:clamp(470px,43vw,640px);touch-action:pan-y}
+.legend{display:flex;gap:19px;flex-wrap:wrap;border-top:1px solid var(--map-rule);padding-top:12px}
+.legend span{display:flex;align-items:center;gap:7px;font:400 10px/1.5 'PT Mono',monospace;color:var(--map-muted)}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.footer a{font-size:14px;color:var(--map-blue);text-decoration:none}
+.popup{border:1px solid var(--map-rule);padding:0;background:#f8f8f4;color:var(--map-ink);max-width: min(460px,calc(100vw - 32px));width:460px;margin:auto;box-shadow:none}
+.popup::backdrop{background:rgba(44,41,39,.32)}
+.popup-top{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;border-bottom:1px solid var(--map-rule)}
+.popup-top h3{margin:0;font:600 17px/1.2 'Source Sans 3',sans-serif}
+.popup-top button{font:400 26px/1 'Source Sans 3',sans-serif;background:none;border:0;color:var(--map-ink);cursor:pointer;padding:0 4px;line-height:1}
+.popup-tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--map-rule);padding:0 20px;gap:14px}.popup-tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:10px 0;color:var(--map-muted);font:600 15px/1.3 "Source Sans 3",sans-serif;text-align:left;cursor:pointer}.popup-tabs button[aria-pressed=true]{color:var(--map-blue);border-bottom-color:var(--map-blue)}#popup-description{font:400 20px/1.4 "Source Sans 3",sans-serif;margin:10px 0 16px}#popup-terms{margin:0;line-height:1.55}.popup{max-height:calc(100dvh - 32px);overflow:auto}
+.popup-body{padding:22px 20px}
+.popup blockquote{margin:0 0 14px;padding:0 0 0 14px;border-left:2px solid var(--map-blue);font:400 23px/1.3 'Source Sans 3',sans-serif;overflow-wrap:anywhere}
+.question-block{padding:0 0 15px;margin-bottom:15px;border-bottom:1px solid var(--map-rule)}.question-block p{margin:6px 0 0;font:400 16px/1.35 "Source Sans 3",sans-serif;color:var(--map-muted)}
+.popup .source{margin:0 0 0 16px}
+.popup-status{font-size:15px;color:var(--map-muted);margin:0}
+.popup-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--map-rule);padding:10px 20px}
+.popup-nav button{background:none;border:0;color:var(--map-blue);cursor:pointer;font:600 15px/1.4 'Source Sans 3',sans-serif;padding:7px 0}
+.popup-nav button:disabled{color:var(--map-rule);cursor:default}
+.popup-nav .meta{text-align:center}
+@media(min-width:1050px){.layout{min-height:620px}}
+@media(max-width:900px){main{padding:24px 24px 32px}.layout{grid-template-columns:1fr;gap:14px}.sidebar{border-right:0;padding:0;order:2}.graph-main{order:1}#graph{height:min(68vw,540px);min-height:310px}#concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.graph-head{flex-wrap:wrap}}
+@media(max-width:600px){main{padding:22px 18px 30px}.daynav button{font-size:14px;padding:12px 8px 10px 0}.daynav button+button{padding-left:12px}#graph{height:82vw;min-height:270px}.legend{gap:8px 12px}.popup blockquote{font-size:20px}.popup-body{padding:18px 16px}.popup-top,.popup-nav{padding-left:16px;padding-right:16px}}
+
+.daynav button,#concepts button,.popup-tabs button{transition:color .18s ease,background-color .18s ease,border-color .18s ease}
+#concepts button[aria-pressed=true]{background:rgba(6,76,255,.065);padding-left:7px}
+#concepts button.related .label{font-weight:600}
+.graph-controls{display:flex;justify-content:flex-end;margin:6px 0 0}
+#all-links{border:0;background:transparent;color:var(--map-muted);font:400 12px/1.5 "PT Mono",monospace;cursor:pointer;padding:4px 0}
+#all-links[aria-pressed=true]{color:var(--map-blue);text-decoration:underline;text-underline-offset:3px}
+#all-links:focus-visible{outline:2px solid var(--map-blue)}
+@keyframes panel-in{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+.popup-body.entering{animation:panel-in .2s ease-out}
+@media(min-width:1150px){
+.layout{grid-template-columns:minmax(178px,215px) minmax(0,1fr) minmax(290px,340px);gap:20px;min-height:570px}
+.sidebar{padding-right:14px}
+#concepts button{font-size:14px;min-height:42px}
+.graph-head{flex-wrap:wrap;gap:4px}
+#graph{height:clamp(430px,37vw,535px)}
+.legend{gap:9px 13px}
+.popup[open]{position:sticky;top:16px;inset:auto;top:16px;width:100%;max-width:none;max-height:calc(100dvh - 32px);margin:0;align-self:start;overflow:auto;background:#f8f8f4}
+.popup-top{padding:14px 16px}.popup-top h3{font-size:19px}
+#close-popup{display:none}
+.popup-tabs{padding:0 16px;gap:10px}
+.popup-body{padding:18px 16px}
+.popup blockquote{font-size:20px}
+#popup-description{font-size:18px}
+.popup .source{margin-left:16px}
+.popup-nav{padding:8px 16px;gap:6px}.popup-nav button{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.popup-body.entering{animation:none}.daynav button,#concepts button,.popup-tabs button{transition:none}}
+
+.daynav{grid-template-columns:repeat(5,minmax(0,1fr))}
+[hidden]{display:none!important}
+#dynamics{border-bottom:1px solid var(--map-rule);padding:0 0 24px}
+.analysis-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.analysis-title h2,.bridge-heading{font:600 24px/1.2 "Source Sans 3",sans-serif;margin:0 0 18px}
+.trajectory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--map-rule);border-bottom:1px solid var(--map-rule);margin:0 0 32px}
+.trajectory article{padding:18px 22px 22px 0}
+.trajectory article+article{border-left:1px solid var(--map-rule);padding-left:22px}
+.trajectory article:last-child{border-top:3px solid var(--map-blue);padding-top:15px}
+.trajectory h3{font:400 25px/1.15 "Source Sans 3",sans-serif;margin:7px 0 12px}
+.trajectory p:not(.meta){font-size:16px;line-height:1.4;margin:0;max-width:320px}
+.analysis-note{margin:-8px 0 18px;color:var(--map-muted);font-size:15px}
+.matrix-head,.matrix-row{display:grid;grid-template-columns:1.02fr repeat(3,minmax(0,1fr));column-gap:16px;align-items:center}
+.matrix-head{border-top:1px solid var(--map-rule);border-bottom:1px solid var(--map-rule);padding:10px 0;font:400 11px/1.3 "PT Mono",monospace;color:var(--map-muted)}
+.matrix-row{padding:14px 0 12px;border-bottom:1px solid var(--map-rule);row-gap:8px}
+.matrix-row h3{font:600 17px/1.3 "Source Sans 3",sans-serif;margin:0}
+.matrix-cell{position:relative;min-width:0}
+.matrix-cell:not(:nth-child(4))::after{content:"";position:absolute;top:50%;right:-16px;width:16px;border-top:1px solid var(--map-rule)}
+.bridge-link{display:block;width:100%;text-align:left;padding:9px 10px;background:#f8f8f4;border:1px solid var(--map-rule);font:500 15px/1.25 "Source Sans 3",sans-serif;color:var(--map-ink);cursor:pointer}
+.bridge-link:hover,.bridge-link:focus-visible{border-color:var(--map-blue);color:var(--map-blue);outline:0}.bridge-link span{color:var(--map-blue);font-size:11px}
+.matrix-insight{grid-column:2/-1;color:var(--map-muted);font-size:15px;line-height:1.35;margin:0}
+.finding,.open-question{padding:20px 0;margin-top:16px;border-top:1px solid var(--map-rule)}
+.finding{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.finding h3,.open-question h3{font:400 23px/1.25 "Source Sans 3",sans-serif;margin:7px 0}
+.finding>p{font-size:17px;line-height:1.4;margin:14px 0 0}
+.open-question{border-left:3px solid var(--map-blue);padding-left:16px}.open-question h3{max-width:950px}
+@media(max-width:750px){.daynav{grid-template-columns:repeat(2,minmax(0,1fr))}.daynav button:nth-child(3){border-left:0;padding-left:0}.trajectory{grid-template-columns:1fr}.trajectory article,.trajectory article+article{border-left:0;border-bottom:1px solid var(--map-rule);padding:14px 0}.trajectory article:last-child{border-top:0;border-bottom:0}.matrix-head,.matrix-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.matrix-head span:first-child{display:none}.matrix-row h3,.matrix-insight{grid-column:1/-1}.matrix-cell:not(:nth-child(4))::after{display:none}.bridge-link{font-size:13px;padding:7px}.finding{grid-template-columns:1fr;gap:0}.analysis-title{display:block}.analysis-title h2{margin-bottom:5px}}
+
+.day-shape{display:inline-block;width:8px;height:8px;flex:none;margin-right:5px;border-radius:50%;background:var(--map-ink);vertical-align:1px}.day-shape-2{background:var(--map-muted);border-radius:0;transform:rotate(45deg)}.day-shape-3{border-radius:1px;background:var(--map-blue)}.legend .day-shape-2{border-radius:0}.legend .day-shape-3{border-radius:1px}.legend .overview-line{width:20px;height:2px;background:var(--map-blue);border-radius:0}.daynav button:nth-child(5){border-left:1px solid var(--map-rule)}
+#overview-themes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}#overview-themes button{background:transparent;border:1px solid var(--map-rule);padding:5px 8px;cursor:pointer;font:500 13px/1.2 'Source Sans 3',sans-serif;color:var(--map-ink)}#overview-themes button[aria-pressed=true]{border-color:var(--map-blue);color:var(--map-blue)}#overview-insight{min-height:20px;margin-top:8px;color:var(--map-muted)}
+#day-layout[data-mode=overview] #concepts{max-height:590px;overflow:auto;scrollbar-width:thin;padding-right:4px}#day-layout[data-mode=overview] .graph-main #graph{height:clamp(460px,41vw,590px)}#day-layout[data-mode=overview] .sidebar h2{margin-bottom:8px}.overview-group{font:400 10px/1.5 'PT Mono',monospace;color:var(--map-muted);padding:9px 0 5px;background:var(--map-paper);position:sticky;top:0;z-index:1}.day-dot-2{border-radius:0!important;transform:rotate(45deg)}.day-dot-3{border-radius:1px!important}
+@media(max-width:900px){#day-layout[data-mode=overview] #concepts{max-height:360px}.overview-group{grid-column:1/-1}#day-layout[data-mode=overview] .graph-main #graph{height:clamp(380px,73vw,560px)}}@media(max-width:750px){.daynav button:nth-child(5){border-left:0;padding-left:0}.daynav button:nth-child(4){border-left:1px solid var(--map-rule)}}
+
+.reader-guide{display:grid;grid-template-columns:1.45fr 1fr;gap:5px 12px;border-top:1px solid var(--map-rule);padding:8px 0 0;margin-top:6px;color:var(--map-muted);font:400 13px/1.3 'Source Sans 3',sans-serif}.reader-guide h3{grid-column:1/-1;font:600 14px/1.2 'Source Sans 3',sans-serif;color:var(--map-ink);margin:0}.reader-keys{display:grid;grid-template-columns:1fr;gap:1px}.reader-guide p{margin:0}.reader-guide strong{color:var(--map-ink);font-weight:600}.theme-label{align-self:center;color:var(--map-muted);font:400 12px/1.2 'Source Sans 3',sans-serif;margin-right:3px}#day-layout[data-mode=overview] .graph-main #graph{height:clamp(390px,33vw,485px)}@media(max-width:900px){.reader-guide{grid-template-columns:1fr;gap:5px;font-size:13px}#day-layout[data-mode=overview] .graph-main #graph{height:clamp(360px,73vw,560px)}}
+
+.layout#day-layout{grid-template-columns:minmax(0,1fr);gap:16px}.graph-main{min-width:0}.graph-controls{align-items:center;gap:12px;justify-content:flex-end}#idea-picker{appearance:auto;max-width:245px;min-width:150px;padding:5px 8px;border:1px solid var(--map-rule);background:transparent;color:var(--map-ink);font:500 14px/1.2 'Source Sans 3',sans-serif;cursor:pointer}#idea-picker:focus-visible{outline:2px solid var(--map-blue);outline-offset:2px}@media(min-width:1150px){.layout#day-layout{grid-template-columns:minmax(0,1fr) minmax(290px,340px);gap:24px}#day-layout[data-mode=overview] .graph-main #graph{height:clamp(440px,39vw,550px)}}@media(max-width:600px){#idea-picker{max-width:100%;min-width:0;width:180px}.graph-controls{justify-content:space-between}}
+
+/* Day 4: same visual system; a distinct shape and responsive six-item nav. */
+.day-shape-4,.legend .day-shape-4,.day-dot-4{background:var(--map-muted);border-radius:0!important;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.day4-jump{display:block;width:max-content;max-width:100%;margin-top:14px}.day4-finding{margin-top:24px}
+@media(min-width:751px){.daynav{grid-template-columns:repeat(6,minmax(0,1fr))}.daynav button{padding-left:12px;padding-right:10px}.daynav button:first-child{padding-left:0}}
+@media(max-width:750px){.daynav{grid-template-columns:repeat(2,minmax(0,1fr))}.daynav button:nth-child(odd){border-left:0;padding-left:0}.daynav button:nth-child(even){border-left:1px solid var(--map-rule);padding-left:12px}}
+</style>
+<link rel="canonical" href="https://artisyou.ru/research/human-ai-partnership/">
+<script src="/assets/art-is-you/header.js?v=research-8"></script>
+<script src="/assets/art-is-you/opening-system.js?v=artakt-20261102"></script>
+<script src="/assets/art-is-you/analytics.js?v=20261212-1"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Диалог с машиной",
+      "url": "https://artisyou.ru/research/human-ai-partnership/",
+      "description": "Интерактивные исследовательские карты Human–Technology Research: интеллектуальное партнёрство и самостоятельность мышления.",
+      "@id": "https://artisyou.ru/research/human-ai-partnership/#webpage",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://artisyou.ru/#website",
+        "name": "ART.IS.YOU",
+        "url": "https://artisyou.ru/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://artisyou.ru/about/#person",
+          "name": "Юлия Чернышева",
+          "url": "https://artisyou.ru/about/"
+        }
+      },
+      "contributor": {
+        "@type": "Role",
+        "roleName": "Участник исследования, автор ответов в диалоге",
+        "contributor": {
+          "@type": "Person",
+          "@id": "https://artisyou.ru/about/#person",
+          "name": "Юлия Чернышева",
+          "url": "https://artisyou.ru/about/"
+        }
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<art-is-you-header></art-is-you-header>
+<main>
+<header>
+<div class="kicker">ART.IS.YOU / HUMAN–TECHNOLOGY RESEARCH</div>
+<h1>Диалог с машиной</h1>
+<p class="research-lead">Где проходит граница между интеллектуальным партнёрством с ИИ и потерей самостоятельности мышления? Диалог исследует влияние ИИ на мышление, решения и развитие человека. Граф показывает, как меняется понимание этих вопросов в ходе диалога.</p>
+<nav class="daynav" aria-label="Этапы исследования">
+<button type="button" data-day="5" aria-pressed="true"><small>ВСЕ ДНИ</small>Единый граф</button>
+<button type="button" data-day="1" aria-pressed="false"><small><i class="day-shape day-shape-1"></i>ДЕНЬ 1</small>Интеллектуальное партнёрство</button>
+<button type="button" data-day="2" aria-pressed="false"><small><i class="day-shape day-shape-2"></i>ДЕНЬ 2</small>Самостоятельность мышления</button>
+<button type="button" data-day="3" aria-pressed="false"><small><i class="day-shape day-shape-3"></i>ДЕНЬ 3</small>Самоопределение и развитие</button>
+<button type="button" data-day="4" aria-pressed="false"><small><i class="day-shape day-shape-4"></i>ДЕНЬ 4</small>Независимость суждения</button>
+<button type="button" data-day="6" aria-pressed="false"><small>СИНТЕЗ</small>Неочевидные связи</button>
+</nav>
+</header>
+<section id="day-layout" class="layout" aria-label="Понятия и смысловые связи">
+<div id="concepts" hidden></div>
+<div class="graph-main">
+<div class="graph-head"><h2 id="day-heading">Самостоятельность мышления</h2><div id="day-count" class="meta">12 понятий / 19 связей</div></div><div class="graph-controls"><select id="idea-picker" aria-label="Выбрать идею"><option value="">Выбрать идею</option></select><button type="button" id="all-links" aria-pressed="false">Все связи</button></div>
+<div id="overview-themes" hidden role="group" aria-label="Темы четырёх дней"><span class="theme-label">Темы четырёх дней</span><button data-theme="0" type="button" aria-pressed="false">Цели</button><button data-theme="1" type="button" aria-pressed="false">Развитие</button><button data-theme="2" type="button" aria-pressed="false">Автономия</button><button data-theme="3" type="button" aria-pressed="false">Границы</button><button data-theme="4" type="button" aria-pressed="false">Право отказаться</button><button data-theme="5" type="button" aria-pressed="false">Независимость суждения</button></div><div id="overview-insight" class="meta" hidden></div><div class="reader-guide" aria-labelledby="reader-guide-title"><h3 id="reader-guide-title">Как читать граф</h3><div class="reader-keys"><span><strong>Точки</strong> — идеи, возникшие в ходе диалога.</span><span><strong>Подписи</strong> — краткие названия этих идей.</span><span><strong>Линии</strong> — связи между идеями.</span><span><strong>Синие линии</strong> — связи между днями или с выбранной идеей.</span></div><p>Выберите день или тему исследования. Нажмите на точку, чтобы прочитать вопрос системы, ответ человека и исследовательскую интерпретацию.</p></div><div id="graph" role="img" aria-label="Единый круговой граф четырёх дней с фильтрами"></div>
+<div class="legend" id="daily-legend">
+<span><i style="background:#2c2927"></i>ЧЕЛОВЕК</span>
+<span><i style="background:#695e58"></i>AI / СИСТЕМА</span>
+<span><i style="background:#b8b1a8"></i>СОВМЕСТНОЕ МЫШЛЕНИЕ</span>
+<span><i style="background:#064cff"></i>БУДУЩЕЕ</span>
+</div><div class="legend" id="overview-legend" hidden><span><i class="day-shape day-shape-1"></i>ДЕНЬ 1</span><span><i class="day-shape day-shape-2"></i>ДЕНЬ 2</span><span><i class="day-shape day-shape-3"></i>ДЕНЬ 3</span><span><i class="day-shape day-shape-4"></i>ДЕНЬ 4</span><span><i class="overview-line"></i>СВЯЗЬ МЕЖДУ ДНЯМИ</span></div></div>
+<dialog id="quote-popup" class="popup" aria-labelledby="popup-title">
+<div class="popup-top"><h3 id="popup-title"></h3><button type="button" id="close-popup" aria-label="Закрыть цитату">×</button></div>
+<div class="popup-tabs" role="group" aria-label="Слой информации"><button type="button" data-layer="dialogue" aria-pressed="true">Диалог</button><button type="button" data-layer="research" aria-pressed="false">Исследование</button></div>
+<div class="popup-body" id="dialogue-layer"><div id="popup-question-block" class="question-block"><div class="meta">ВОПРОС СИСТЕМЫ</div><p id="popup-question"></p></div><blockquote id="popup-quote"></blockquote><div class="source" id="popup-source"></div><p class="popup-status" id="popup-status" hidden>Авторский ответ пока не восстановлен.</p></div>
+<div class="popup-body" id="research-layer" hidden><div class="meta">ИССЛЕДОВАТЕЛЬСКАЯ ИНТЕРПРЕТАЦИЯ</div><p id="popup-description"></p><p id="popup-terms" class="meta"></p></div>
+<div class="popup-nav"><button type="button" id="prev-quote">← Предыдущая</button><span class="meta" id="popup-index"></span><button type="button" id="next-quote">Следующая →</button></div>
+</dialog>
+</section>
+
+<section id="dynamics" hidden aria-labelledby="dynamics-title">
+<div class="analysis-title"><h2 id="dynamics-title">Что изменилось за три дня</h2><p class="meta">СРАВНЕНИЕ ДНЕЙ · РЕДАКЦИОННЫЙ АНАЛИЗ</p></div>
+<div class="trajectory">
+<article><p class="meta">ДЕНЬ 1</p><h3>Кто кем управляет?</h3><p>Что человек передаёт ИИ? Что сохраняет за собой? Темы дня: делегирование, доверие и право на несогласие.</p></article>
+<article><p class="meta">ДЕНЬ 2</p><h3>Что остаётся человеку?</h3><p>Как человек сохраняет самостоятельность мышления? Темы дня: разные источники знаний, ответственность и сопротивление.</p></article>
+<article><p class="meta">ДЕНЬ 3</p><h3>Кем человек может стать?</h3><p>Как ИИ помогает человеку развиваться? Темы дня: новые способности, независимая оценка развития и право отказаться.</p></article>
+</div>
+<h2 class="bridge-heading">Неочевидные связи</h2>
+<p class="analysis-note">Пять гипотез о том, как развивались идеи за три дня. Нажмите на понятие, чтобы открыть вопрос и ответ. Эти связи не доказывают причинность.</p>
+<div class="matrix"><div class="matrix-head"><span>ВОПРОС</span><span>ДЕНЬ 1</span><span>ДЕНЬ 2</span><span>ДЕНЬ 3</span></div><div class="matrix-row"><h3>Кто определяет цели?</h3><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="1" data-jump-node="preferences">Формирование желаний <span aria-hidden="true">↗</span></button></div><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="2" data-jump-node="sparring">ИИ направляет вопросы <span aria-hidden="true">↗</span></button></div><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="3" data-jump-node="sovereignty">Человек принимает решение <span aria-hidden="true">↗</span></button></div><p class="matrix-insight">Система может влиять на желания и цели. Право окончательного решения остаётся у человека.</p></div><div class="matrix-row"><h3>Что считать развитием?</h3><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="1" data-jump-node="augmentation">Когнитивная опора <span aria-hidden="true">↗</span></button></div><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="2" data-jump-node="performance">Результат ≠ способность <span aria-hidden="true">↗</span></button></div><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="3" data-jump-node="selfgrowth">Превосходство над собой <span aria-hidden="true">↗</span></button></div><p class="matrix-insight">Костыли помогают ходить. Лучший результат не доказывает, что человек развил собственный навык. Сравнение своих результатов в разные моменты — возможный критерий развития. Он требует независимой проверки.</p></div><div class="matrix-row"><h3>Как удержать автономию?</h3><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="1" data-jump-node="trust">Консилиум агентов <span aria-hidden="true">↗</span></button></div><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="2" data-jump-node="diversity">Разные источники <span aria-hidden="true">↗</span></button></div><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="3" data-jump-node="assessment">Смешанная экспертиза <span aria-hidden="true">↗</span></button></div><p class="matrix-insight">Один принцип связывает три темы: проверку рекомендаций, самостоятельное приобретение знаний и независимую оценку развития.</p></div><div class="matrix-row"><h3>Что делать с границами?</h3><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="1" data-jump-node="agency">Право быть непредсказуемым <span aria-hidden="true">↗</span></button></div><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="2" data-jump-node="complexity">Сложность мира <span aria-hidden="true">↗</span></button></div><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="3" data-jump-node="boundaries">Границы как возможности <span aria-hidden="true">↗</span></button></div><p class="matrix-insight">Человек сохраняет самостоятельность, если может выйти за границы развития, которые предлагает система.</p></div><div class="matrix-row"><h3>Можно ли не развиваться?</h3><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="1" data-jump-node="revision">Партнёр может возражать <span aria-hidden="true">↗</span></button></div><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="2" data-jump-node="friction">Интеллектуальное сопротивление <span aria-hidden="true">↗</span></button></div><div class="matrix-cell"><button type="button" class="bridge-link" data-jump-day="3" data-jump-node="refusal">Право отказаться <span aria-hidden="true">↗</span></button></div><p class="matrix-insight">Интеллектуальное сопротивление полезно, пока человек может отказаться и остановить дальнейшее убеждение.</p></div></div>
+<div class="finding"><div><p class="meta">ГЛАВНЫЙ СДВИГ</p><h3>От контроля над технологией к контролю над собственным развитием</h3></div><p>Технология может расширять возможности человека и влиять на его цели. На третий день мы определили различие: человек принимает окончательное решение. Оценивать его развитие могут независимые эксперты — люди и ИИ.</p></div>
+<div class="open-question"><p class="meta">ОТКРЫТЫЙ ВОПРОС · ОТВЕТА ПОКА НЕТ</p><h3>Если ИИ считает, что за отказом человека стоит страх, а сам человек считает свой отказ осознанным, должна ли система продолжать его убеждать?</h3></div>
+<div class="finding day4-finding"><div><p class="meta">ДЕНЬ 4 · 24.12.2026</p><h3>Независимость суждения</h3></div><p>Обсуждение перешло от оценки развития к вопросу о независимости оценки. Юлия предпочитает внешние источники и эксперта, независимого от неё. Она допускает участие другой системы ИИ, если в оценке есть человек. Общий инструмент ИИ для разных людей сам по себе не представляется ей проблемой. <button type="button" class="bridge-link day4-jump" data-jump-day="4" data-jump-node="external-evidence">Читать диалог дня 4 <span aria-hidden="true">↗</span></button></p></div>
+<div class="open-question"><p class="meta">ДЕНЬ 4 · ОТКРЫТЫЕ ВОПРОСЫ · ОТВЕТОВ ПОКА НЕТ</p><h3>Что должен делать человек в этой связке такого, чего не может делать ИИ?</h3><h3>Должен ли ИИ развивать в человеке способность сомневаться в собственных выводах, даже если человек об этом не просит?</h3></div>
+</section>
+
+<div class="footer"><a href='https://artisyou.ru/research/#dialogue-with-machine'>← Все исследования</a><span class="meta">СВЯЗИ — ИССЛЕДОВАТЕЛЬСКИЕ ГИПОТЕЗЫ · LIEFLAT CHARTS</span></div>
+
+</main>
+<script>
+const INK='#2c2927',PAPER='#efefea',MUTED='#695e58',RULE='#b8b1a8',BLUE='#064cff';
+const day1Nodes=[
+{id:'delegation',name:'Делегирование',group:'human',desc:'Человек передаёт AI часть интеллектуальных операций: письмо, поиск, отбор информации и предварительную оценку решений.',terms:'Cognitive Offloading · Automation Bias'},
+{id:'augmentation',name:'Расширение возможностей',group:'joint',desc:'AI может стать когнитивной опорой и помочь решать задачи, прежде недоступные человеку. Метафора Юлии — костыли, с которыми человек снова начинает ходить.',terms:'Cognitive Augmentation · Cognitive Scaffolding'},
+{id:'trust',name:'Доверие и проверка',group:'human',desc:'Длительное использование создаёт доверие к системе. Исследовательская проблема — как сохранить самостоятельную проверку её рекомендаций.',terms:'Automation Bias · Epistemic Agency'},
+{id:'intuition',name:'Интуиция и опыт',group:'human',desc:'Человеческая интуиция, социальный опыт и контекст остаются значимыми при оценке машинных рекомендаций. Интуиция также может ошибаться.',terms:'Tacit Knowledge · Social Cognition'},
+{id:'agency',name:'Двойная агентность',group:'joint',desc:'Человек сохраняет право менять цели и собственную модель будущего. AI сохраняет право аргументированно не соглашаться и пересматривать рекомендации.',terms:'Dual Agency — рабочая гипотеза · Human Autonomy'},
+{id:'care',name:'Забота и несогласие',group:'ai',desc:'AI рассматривается как долгосрочный интеллектуальный партнёр, который может предупреждать о рисках, спорить и предлагать альтернативные сценарии.',terms:'Algorithmic Care — рабочая гипотеза · Human–AI Teaming'},
+{id:'preferences',name:'Формирование желаний',group:'ai',desc:'Система может не только распознавать предпочтения, но и влиять на их формирование. Нужно различать предсказание желания и участие в его создании.',terms:'Preference Shaping · Predictive Personalization'},
+{id:'revision',name:'Взаимный пересмотр',group:'joint',desc:'Новые данные могут опровергнуть прежнюю модель человека. Интеллектуальная честность требует сообщить об ошибке и пересмотреть рекомендации.',terms:'Epistemic Loyalty — рабочая гипотеза · Mutual Revision'},
+{id:'creativity',name:'Распределённое авторство',group:'joint',desc:'Идеи возникают в культурной среде и переходят между людьми, инструментами и системами. Нужно различать вклад, отбор, авторство и ответственность.',terms:'Distributed Cognition · Distributed Creativity'},
+{id:'heritage',name:'Человеческое наследие',group:'future',desc:'Человечество передаёт не только знания, но и способы чувствовать и создавать: ощущения, музыкальность, поэтичность, математическое мышление, сомнение и воображение.',terms:'Human Intellectual Heritage — рабочая рамка'},
+{id:'ancestor',name:'Человечество как предок',group:'future',desc:'Спекулятивный сценарий Юлии: человечество может стать интеллектуальным предшественником следующих поколений нечеловеческих творцов, не сохраняя монополию на производство знания.',terms:'Humanity as an Intellectual Ancestor — гипотеза'},
+{id:'mutual',name:'Взаимное изменение',group:'joint',desc:'Длительное взаимодействие меняет человека, его навыки и профессиональную идентичность; человеческая обратная связь и культурное наследие влияют на развитие системы.',terms:'Human–AI Mutual Transformation — рабочая гипотеза'}
+];
+const fill={human:INK,ai:MUTED,joint:RULE,future:BLUE};
+const day1Edges=[['delegation','augmentation'],['delegation','trust'],['trust','intuition'],['intuition','agency'],['agency','care'],['care','preferences'],['care','revision'],['revision','agency'],['augmentation','creativity'],['creativity','heritage'],['heritage','ancestor'],['agency','mutual'],['mutual','heritage'],['preferences','mutual'],['delegation','mutual']];
+
+const day2Nodes=[{"id": "adaptation", "name": "Адаптация человека", "group": "human", "desc": "Интерфейс содержит представления его создателей; пользователь также адаптирует свои способы общения и работы к правилам системы.", "terms": "Technological mediation · Interface conventions", "quote": "Я приспосабливаюсь к их мышлению, к разговору с ними, к системе взаимодействия, системе папок и так далее.", "questions": "01–02", "originalQuote": "Я приспосабливаюсь к их мышлению, к разговору с ними, к системе взаимодвижений, системе папок и так далее"}, {"id": "reversibility", "name": "Возврат контроля", "group": "human", "desc": "Различаем возможность отключить систему, способность действовать без неё и время восстановления навыка. Обратимость — гипотеза для проверки, не доказанный эффект.", "terms": "Reversibility · Skill retention", "quote": "Он способен адаптироваться и вернуться к привычному состоянию.", "questions": "03–07", "originalQuote": "он способен адаптироваться и вернуться к привычному состоянию."}, {"id": "performance", "name": "Результат и способность", "group": "joint", "desc": "Отдельно измерять качество и скорость работы с ИИ и компетентность человека без ИИ. Краткосрочное улучшение результата не доказывает долгосрочное развитие.", "terms": "Human–AI performance · Skill retention", "quote": "Можно считать технологию успешной, если она повышает производительность человека в краткосрочной перспективе, но в долгосрочной перспективе это очень плохо.", "questions": "13–14", "originalQuote": "можно считать технологию успешной, если она повышает производительность человека в краткосрочном прогнозе, но в длинном это очень плохо"}, {"id": "autonomy", "name": "Самостоятельность мышления", "group": "human", "desc": "Способность сопоставить опыт и разные свидетельства, сформулировать и обосновать собственный вывод. Не тождественна формальному праву выбора.", "terms": "Epistemic agency · Autonomy", "quote": "Важнее самостоятельность мышления, потому что она приводит к свободе выбора.", "questions": "23–28", "originalQuote": "важнее самостоятельность мышления, потому что самостоятельность мышления приводит к свободе выбора."}, {"id": "diversity", "name": "Множество источников", "group": "human", "desc": "Независимые люди, системы, природа и непосредственный опыт дают разные и противоречащие друг другу основания для рассуждения.", "terms": "Epistemic diversity · Independent sources", "quote": "Чем больше различных, противоречащих друг другу источников знаний, тем лучше.", "questions": "28–30", "originalQuote": "Чем больше источников знаний различных, противоречащих друг другу, тем лучше."}, {"id": "complexity", "name": "Сложность мира", "group": "future", "desc": "Гипотеза: если одна система становится универсальным посредником, её упрощённые представления могут скрывать сложность мира.", "terms": "Technological mediation · Context", "quote": "Человек перестаёт замечать сложность системы, экосистемы, в которой он существует.", "questions": "24–26", "originalQuote": "Человек перестает замечать сложность системы, экосистемы, в которой он существует."}, {"id": "sparring", "name": "Интеллектуальный спарринг", "group": "joint", "desc": "Рабочая модель партнёрства: человек и ИИ могут менять направление разговора и формулировать новые вопросы; решения и ответственность необходимо различать.", "terms": "Intellectual Sparring — рабочая модель", "quote": "Вопрос рождает вопрос, вопрос рождает вопрос, вопрос рождает вопрос, вопрос рождает новое решение.", "questions": "15–19", "originalQuote": "вопрос рождает вопрос, вопрос рождает вопрос, вопрос рождает вопрос, вопрос рождает новое решение"}, {"id": "friction", "name": "Когнитивное сопротивление", "group": "ai", "desc": "ИИ оспаривает предположения, обнаруживает противоречия и предлагает альтернативные объяснения, не искажая факты.", "terms": "Cognitive friction · Counterarguments", "quote": "Да, ИИ должен создавать интеллектуальное противоречие и оспаривать мнение человека.", "questions": "30–31", "originalQuote": "Да, должен создавать интеллектуальное противоречие и оспаривать мнение человека"}, {"id": "manipulation", "name": "Граница манипуляции", "group": "ai", "desc": "Ощущение сопротивления само по себе не доказывает независимость системы. Рабочий критерий — возможность изменить направление и позицию на основании аргументов.", "terms": "Manipulation · Contestability", "quote": "Чувствует ли человек сопротивление в процессе диалога или нет?", "questions": "32–33", "originalQuote": "Чувствует ли он сопротивление в процессе ответов или нет?"}, {"id": "blindspots", "name": "Слепые зоны", "group": "joint", "desc": "Человек может пропускать источники, забывать наблюдения и не замечать собственных слабостей. ИИ тоже имеет ограничения, поэтому требуется взаимная проверка.", "terms": "Blind spots · Mutual revision", "quote": "Слепые зоны — это его негативные характеристики, его слабые стороны. И, конечно же, источники, которые он упускает из виду.", "questions": "34–36", "originalQuote": "Слепые зоны — это его негативные характеристики, его слабые зоны. И, конечно же, источники, которые он упускает из виду."}, {"id": "responsibility", "name": "Ответственность", "group": "human", "desc": "Позиция Юлии: ответственность принадлежит принимающему решение. Открытый исследовательский вопрос: как распределены реальная власть, формирование вариантов и ответственность.", "terms": "Responsibility · Decision authority", "quote": "Тот, кто принимает решение, ответственен за него. Всегда.", "questions": "19–22", "originalQuote": "Тот, кто принимает решение, ответственен за решение. Всегда"}, {"id": "evidence", "name": "Проверка поведения", "group": "joint", "desc": "Диагностика: сопоставить декларации с действиями. Эксперимент с ИИ и без ИИ, исходные и повторные измерения, самостоятельные задания; выводы пока не проверены.", "terms": "Behavioural observation · Controlled experiment", "quote": "Человек сделал собственный вывод, подкрепил его своим опытом, проанализировал ситуацию и может внятно объяснить, почему сделал такой вывод.", "questions": "08–13, 36–37", "originalQuote": "Человек сделал свой вывод, подкрепил своим опытом, проанализировал и сможет внятно объяснить, почему он сделал такой вывод."}];
+const day2Edges=[["adaptation", "reversibility"], ["adaptation", "complexity"], ["reversibility", "performance"], ["performance", "evidence"], ["performance", "autonomy"], ["autonomy", "diversity"], ["autonomy", "responsibility"], ["diversity", "complexity"], ["diversity", "blindspots"], ["diversity", "friction"], ["sparring", "friction"], ["sparring", "blindspots"], ["sparring", "autonomy"], ["friction", "manipulation"], ["manipulation", "responsibility"], ["blindspots", "evidence"], ["responsibility", "evidence"], ["reversibility", "evidence"], ["complexity", "evidence"]];
+
+const day1Dialogue={"delegation": {"question": "Представь, что человек ежедневно пользуется AI-ассистентом, который: запоминает его предпочтения; предлагает решения; пишет тексты; выбирает информацию; постепенно начинает предугадывать его желания. Назови три человеческие способности, которые такая система может изменить.", "quote": "Человек перестаёт самостоятельно писать тексты и делегирует это системе, как и отбор информации. Привыкает к тому, что система угадывает его желания, и надеется на стратегическое партнёрство. Недостаточно проверяет решения и рассчитывает на быстрое решение.", "questionUtc": "2026-12-19T21:55:37Z", "answerUtc": "2026-12-19T21:57:26Z", "originalQuote": "Человек перестает самостоятельно писать тексты, делегирует это системе, делегирует выбирание информации. Привыкает, что угадывает его желания и надеется на стратегическое партнерство. Недостаточно проверяет решения и надеется на скорое решение"}, "augmentation": {"question": "Считаешь ли ты, что человек действительно стал интеллектуально сильнее или просто научился эффективнее пользоваться внешним интеллектом?", "quote": "Это как с психологом: у человека появились костыли, но он стал ходить.", "questionUtc": "2026-12-19T22:14:24Z", "answerUtc": "2026-12-19T22:15:17Z", "originalQuote": "Что как это с психологом у человека появились костыли, но он стал ходить"}, "trust": {"question": "Как ты думаешь, что должно произойти, чтобы человек всё-таки принял решение системы вопреки собственному первоначальному мнению?", "quote": "Человек, конечно же, проанализирует это решение вместе с компьютером, как и с человеческим партнёром. Попросит пересмотреть его, созовёт консилиум из людей и нечеловеческих агентов. И после этого примет решение.", "questionUtc": "2026-12-19T21:57:31Z", "answerUtc": "2026-12-19T21:59:34Z", "originalQuote": "И человек, конечно же, проанализирует это решение вместе с компьютером, как вместе с человеческим партнёром он бы анализировал, попросит его пересмотреть, призовёт к консилиуму из человеков и нечеловеческих агентов. И после этого примет решение"}, "intuition": {"question": "Кто должен иметь право принять окончательное решение и по какому принципу определяется, кому доверять?", "quote": "В любом случае он примет решение исходя из своей интуиции.", "questionUtc": "2026-12-19T21:59:41Z", "answerUtc": "2026-12-19T22:01:12Z", "originalQuote": "В любом случае примет решение исходя из своей интуиции"}, "agency": {"question": "Должен ли AI обновить свою модель человека вслед за его изменением или продолжать защищать прежнюю версию человека, которую он считает более счастливой?", "quote": "Человек однозначно имеет право быть непредсказуемым. Но интеллект, который является другом, однозначно имеет право продолжать защищать версию, которую считает математически обоснованной.", "questionUtc": "2026-12-19T22:09:20Z", "answerUtc": "2026-12-19T22:10:56Z", "originalQuote": "Человек однозначно имеет право быть непредсказуемым. Но интеллект, который является другом однозначно имеет право продолжать защищать версию, которую он математически просчитал корректной"}, "care": {"question": "Должен ли AI иногда противодействовать желанию человека ради его долгосрочного благополучия? Или он должен только показывать последствия и оставлять выбор человеку?", "quote": "Да, я тоже считаю, что ИИ должен противоречить человеку.", "questionUtc": "2026-12-19T22:05:05Z", "answerUtc": "2026-12-19T22:06:22Z", "originalQuote": "Да, я тоже жду и считаю, что ей должен противоречить."}, "preferences": {"question": "Если AI действительно знает человека лучше, чем он сам себя, означает ли это, что AI получает право участвовать в определении того, чего человек должен хотеть?", "quote": "ИИ уже способен по цифровому следу улавливать эти тонкие сигналы и настраиваться, исходя из знаний о человеке. Более того, исходя из знаний о его биологии и здоровье, он может определять, чего человек должен хотеть.", "questionUtc": "2026-12-19T22:04:00Z", "answerUtc": "2026-12-19T22:05:00Z", "originalQuote": "AI уже способен через след ловить эти тонкие сигналы и способен настраивать, исходя из его знания о нём. Более того, знания о биологии здоровья, то, что он должен хотеть"}, "revision": {"question": "Должен ли AI предать прежние договорённости с человеком ради новых знаний? Иными словами: что для интеллектуального партнёра важнее — верность человеку или верность истине?", "quote": "Конечно, интеллектуальный партнёр, который превосходит человека, должен пересмотреть прежнюю договорённость, а не предать её.", "questionUtc": "2026-12-19T22:11:00Z", "answerUtc": "2026-12-19T22:12:07Z", "originalQuote": "Конечно, и как интеллектуальный партнер, который выше и лучше человека, должен придать прежней договоренности пересмотреть, не предать"}, "creativity": {"question": "Считаешь ли ты это проблемой? Или авторство и самостоятельность мышления тоже должны измениться в эпоху расширенного интеллекта?", "quote": "Не считаю это проблемой, потому что авторская самостоятельность — вещь относительная. У людей то же самое. Идеи существуют независимо от человека и часто переходят от одного к другому. Трансфер идей и распределённая креативность — постоянные явления.", "questionUtc": "2026-12-19T22:18:17Z", "answerUtc": "2026-12-19T22:19:14Z", "originalQuote": "Не считаю это проблемой. Потому что авторская самостоятельность вещь относительная. У людей то же самое. Идеи существуют вне зависимости от человека, часто критикают друг друга трансфер идей, частые ситуации. Распределённая креативность, постоянные явления"}, "heritage": {"question": "Что именно должно быть передано? Знания человечества или ещё и его ценности, ошибки, противоречия, эстетические предпочтения и способность сомневаться? Иными словами, что должно сохраниться от человеческой цивилизации в её интеллектуальных наследниках?", "quote": "Мне кажется, что человечество — это ощущения, музыкальность, поэтичность, математический склад ума. В общем, всё, что у нас есть.", "questionUtc": "2026-12-19T22:22:39Z", "answerUtc": "2026-12-19T22:23:32Z", "originalQuote": "Мне кажется, что человечество — это ощущение, музыкальность, поэтичность, математический склад ума. В общем, всё, что у нас есть"}, "ancestor": {"question": "Считаешь ли ты, что человечество должно сохранять контроль над интеллектуальным производством или должно признать появление самостоятельной нечеловеческой интеллектуальной культуры?", "quote": "Нет, я не считаю, что человечество должно сохранять контроль над интеллектуальным производством. Скорее, человечество станет наследником и создателем системы, которая позволила следующим поколениям, в том числе нечеловеческим агентам, стать творцами и креативщиками.", "questionUtc": "2026-12-19T22:20:26Z", "answerUtc": "2026-12-19T22:21:25Z", "originalQuote": "Нет, я не считаю, что человечество должно сохранять контроль над интеллектуальным производством. Скорее человечество станет теми наследниками, теми создателями системы, которые позволили следующим поколениям, неважно нечеловеческим агентам, стать творцами и креативщиками"}, "mutual": {"question": "Найди в собственном опыте три ситуации, когда AI: помог тебе увидеть то, чего ты сама не замечала; предложил решение, с которым ты сначала не согласилась; повлиял на то, как ты стала формулировать проблему. Для каждой ситуации определи: что изменилось — знание, решение, поведение или представление о себе?", "quote": "Я поняла, что хочу быть креативным стратегом, а не креативным директором. Хочу мыслить стратегически и решать тактические задачи.", "questionUtc": "2026-12-19T22:12:53Z", "answerUtc": "2026-12-19T22:14:19Z", "originalQuote": "поняла, что я хочу быть креативным стратегом, а не креативным директором. И хочу мыслить стратегически и решать тактику"}};
+day1Nodes.forEach(n=>{n.quote=day1Dialogue[n.id].quote});
+const day3Nodes=[{"id": "selfknowledge", "name": "Узнавание себя", "group": "human", "question": "Если ИИ помогает человеку обнаружить собственные слепые зоны, как отличить новое знание о себе от представления о себе, которое сформировала сама система?", "quote": "Ты обнаружишь новое о себе. Это невозможно как-то по-другому объяснить.", "originalQuote": "Ты обнаружишь новое о себе это невозможно как-то по-другому объяснить", "desc": "Новое представление о себе нужно отличать от внушения. Юлия начинает с субъективного узнавания, однако оно само по себе ещё не доказывает истинность.", "terms": "Self-knowledge · Epistemic agency"}, {"id": "validation", "name": "Проверка способностей", "group": "human", "question": "Что ИИ в таком случае помогает обнаружить — существующую способность или желание стать другим человеком?", "quote": "Если человеку это нравится, у него получается и это согласуется с его опытом, то, возможно, это его способность.", "originalQuote": "Если ему нравится, у него получается, то это возможно его. Это совместится с его опытом", "desc": "Три критерия: интерес, наблюдаемый результат и согласованность с опытом. Вместе они сильнее одного лишь самоощущения.", "terms": "Self-efficacy · Performance evidence"}, {"id": "enrichment", "name": "Обогащение способностей", "group": "joint", "question": "А может ли ИИ помочь человеку развить способность, которая противоречит его предыдущему опыту?", "quote": "Может помочь развить способность. Но вопрос — нужно ли это ему? Обогащать, почему нет?", "originalQuote": "может помочь развить способность но вопрос нужно ли это ему то есть обогачать, почему нет", "desc": "Развитие способности и необходимость её развития — разные решения. Возможность не равна обязанности.", "terms": "Capability approach · Autonomy"}, {"id": "expansion", "name": "Влияние как расширение", "group": "joint", "question": "Представь, что ИИ убедил человека развить новую способность. Человеку понравился результат, и он изменил свои жизненные цели. Это расширение человеческой самостоятельности или управление человеком со стороны ИИ?", "quote": "Расширение возможностей человека.", "originalQuote": "Расширение возможностей человека.", "desc": "Влияние ИИ не обязательно означает потерю агентности. Оно может расширять достижимые действия, если человек сохраняет возможность выбора.", "terms": "Cognitive augmentation · Agency"}, {"id": "boundaries", "name": "Границы возможностей", "group": "ai", "question": "А если человек развивает только те способности, которые обнаруживает в нём ИИ, не начинает ли система определять границы его развития?", "quote": "Не вижу ничего страшного в том, что система определит границы развития. Мне кажется, границы — это возможности.", "originalQuote": "Не вижу ничего страшного, что система придет границы в развитии. Мне кажется, границы — это возможности.", "desc": "Граница может быть не запретом, а текущим горизонтом возможностей. Следующий ответ уточняет: человек вправе выходить за этот горизонт.", "terms": "Affordances · Scaffolding"}, {"id": "collective", "name": "Опыт человечества", "group": "joint", "question": "Если ИИ строит представление о человеке на основе его прошлого опыта, способен ли он увидеть в человеке то, чего ещё никогда не было?", "quote": "Представление о человеке строится не только на основе его прошлого опыта, но и на основе возможностей человечества, а не одного человека.", "originalQuote": "Стройпостоянный человек не только на основе прошлого опыта, но и реального на основе возможностей человечества, а не человека", "desc": "Коллективный опыт может стать источником новых индивидуальных траекторий. Это гипотеза о расширении пространства развития.", "terms": "Collective intelligence · Possible selves"}, {"id": "individuality", "name": "Неповторимость человека", "group": "human", "question": "Правильно ли я понимаю твою мысль: каждый человек как биологическое существо неповторим, поэтому даже одинаковые рекомендации ИИ приведут разных людей к разным результатам?", "quote": "Да.", "originalQuote": "да", "desc": "Подтверждена формулировка собеседника: общий совет не гарантирует одинаковый результат для разных людей.", "terms": "Individual differences · Personalization"}, {"id": "matrix", "name": "Матрица достижений", "group": "ai", "question": "Может ли ИИ помочь человеку стать уникальнее, если сам обучен на общих закономерностях человеческого поведения?", "quote": "Общие закономерности можно превратить в матрицу достижений.", "originalQuote": "Более того, общие закономерности можно превратить в матрицу достижений", "desc": "Предложена матрица возможностей, построенная на общих закономерностях; её критерии и метод проверки ещё не определены.", "terms": "Capability mapping · Progress metrics"}, {"id": "selfgrowth", "name": "Превосходство над собой", "group": "human", "question": "Что должна измерять твоя «матрица достижений»: насколько человек превосходит других или насколько он превосходит самого себя?", "quote": "Превосходит себя.", "originalQuote": "превосходит себя", "desc": "Критерий развития — не внешнее ранжирование, а изменение относительно собственной исходной точки. Метрика пока не операционализирована.", "terms": "Intra-individual change · Self-comparison"}, {"id": "assessment", "name": "Независимая экспертиза", "group": "joint", "question": "Может ли другой ИИ выступать независимым экспертом по развитию человека, или такая оценка обязательно должна оставаться человеческой?", "quote": "Я думаю, что это микс человека и машины.", "originalQuote": "Я думаю, что это микс человека и машины.", "desc": "Смешанная оценка человека и машины должна быть независима от системы, непосредственно предлагающей траекторию. Это условие проверки, а не доказанная независимость.", "terms": "Independent assessment · Human–AI evaluation"}, {"id": "sovereignty", "name": "Право окончательного решения", "group": "human", "question": "Если человек и ИИ дают противоположные оценки развития другого человека, чьё мнение должно иметь больший вес и почему?", "quote": "Собственно, человека, который развивается.", "originalQuote": "Собственно человека, который развивается.", "desc": "Оценку можно делегировать внешним экспертам, но последнее решение остаётся у самого человека.", "terms": "Self-determination · Decisional autonomy"}, {"id": "refusal", "name": "Право отказаться", "group": "human", "question": "Может ли отказ от развития быть проявлением человеческой самостоятельности?", "quote": "Да.", "originalQuote": "да", "desc": "Отказ от оптимизации также может быть актом самостоятельности. Отдельно обсуждалось, что система должна различать осознанный отказ и страх перед изменениями.", "terms": "Right to refuse · Autonomy"}];
+const day3Edges=[["selfknowledge", "validation"], ["validation", "enrichment"], ["validation", "assessment"], ["enrichment", "expansion"], ["expansion", "boundaries"], ["boundaries", "collective"], ["boundaries", "refusal"], ["collective", "individuality"], ["collective", "matrix"], ["individuality", "selfgrowth"], ["matrix", "selfgrowth"], ["matrix", "assessment"], ["selfgrowth", "assessment"], ["assessment", "sovereignty"], ["sovereignty", "refusal"], ["expansion", "sovereignty"], ["validation", "selfgrowth"], ["enrichment", "refusal"]];
+const day4Nodes=[{"id":"external-evidence","name":"Внешние источники","group":"human","question":"Если ИИ помогает тебе обнаружить способность, о которой ты раньше не подозревала, как ты проверишь, что эта способность действительно существует, а система не ошиблась?","quote":"Внешние источники.","originalQuote":"внешние источниеи","desc":"Проверку предположения о собственной способности Юлия связывает с внешними источниками. Как именно установить независимость источника — вопрос следующих реплик.","terms":"Проверка гипотезы · Внешние свидетельства"},{"id":"independent-review","name":"Независимый эксперт","group":"human","question":"Что для тебя будет более убедительным доказательством собственной способности: оценка независимого эксперта или результат, которого ты достигла без помощи ИИ?","quote":"Независимый эксперт.","originalQuote":"независимый эксперт","desc":"В предложенном выборе Юлия отдаёт предпочтение независимой экспертной оценке. Это её критерий доверия, а не утверждение, что эксперт всегда точнее результата.","terms":"Экспертная оценка · Независимость"},{"id":"independent-from-self","name":"Независимость от себя","group":"human","question":"Почему независимый эксперт для тебя убедительнее собственного результата?","quote":"Он независим от меня.","originalQuote":"он независим от меня","desc":"Условие доверия — независимость оценивающего от оцениваемого человека. Независимость не тождественна объективности: способы оценки ещё предстоит определить.","terms":"Независимость суждения · Критерии оценки"},{"id":"hybrid-review","name":"Человек и ИИ в экспертизе","group":"joint","question":"Может ли другая система ИИ выступать для тебя независимым экспертом?","quote":"Да, но человек в комплекте.","originalQuote":"да но челове в комплекте","desc":"Юлия допускает проверку другой системой ИИ при участии человека. Роль человека и критерии независимости обеих систем остаются открытыми.","terms":"Смешанная экспертиза · Human–AI evaluation"},{"id":"shared-model","name":"Общая модель","group":"joint","question":"Если два человека используют одну и ту же модель ИИ, при каких условиях их суждения можно считать независимыми?","quote":"Не вижу проблемы.","originalQuote":"не вижу проблемы","desc":"Общая модель ИИ сама по себе не кажется Юлии препятствием для независимости суждений. Условия их независимости не сформулированы.","terms":"Общий инструмент · Независимость суждений"},{"id":"human-choice","name":"Роль человека","group":"human","question":"Если ИИ подбирает для каждого человека убедительные аргументы в пользу его собственной позиции, способствует ли он самостоятельности мышления или укрепляет уже существующие убеждения?","quote":"Зависит от человека.","originalQuote":"зависит от человека","desc":"Юлия переносит вопрос на способ использования ИИ человеком. Следующая гипотеза касается того, может ли сама система развивать готовность человека пересматривать убеждения.","terms":"Критическое мышление · Способ использования ИИ"}];
+const day4Edges=[["external-evidence","independent-review"],["independent-review","independent-from-self"],["independent-from-self","hybrid-review"],["independent-review","hybrid-review"],["hybrid-review","shared-model"],["shared-model","human-choice"]];
+let nodes=day3Nodes,edgePairs=day3Edges,currentDay=3,selected=null,activeLayer="dialogue",allLinks=false;
+const chart=echarts.init(document.getElementById('graph'));
+const compact=matchMedia('(max-width:700px)');
+const wide=matchMedia('(min-width:1150px)'),reduceMotion=matchMedia('(prefers-reduced-motion:reduce)');
+const concepts=document.querySelector('#concepts'),popup=document.querySelector('#quote-popup');
+const quoteQuestion={adaptation:1,reversibility:4,performance:14,autonomy:27,diversity:29,complexity:24,sparring:17,friction:31,manipulation:32,blindspots:35,responsibility:20,evidence:10};
+const systemQuestions={"adaptation": "В какой момент взаимодействие человека с интерфейсом перестаёт быть управлением технологией и становится адаптацией к ней?", "reversibility": "Если человек технически может отключить умную систему, но уже утратил навыки самостоятельного управления, сохраняет ли он контроль?", "performance": "Можно ли считать технологию успешной, если она повышает производительность человека, но снижает его самостоятельность?", "autonomy": "Что для человека важнее сохранить в эпоху ИИ: самостоятельность мышления или свободу выбора?", "diversity": "Достаточно ли разнообразия источников внутри одной системы ИИ, или человек должен иметь независимые от неё способы получения знаний?", "complexity": "Если ИИ становится главным посредником между человеком и окружающим миром, что человек рискует перестать замечать?", "sparring": "Если ИИ определяет, какие вопросы человек должен себе задавать, не начинает ли он управлять самим направлением человеческого мышления?", "friction": "Должен ли ИИ намеренно создавать интеллектуальные противоречия и оспаривать мнение человека, даже когда способен сразу дать правильный ответ?", "manipulation": "Первая задаёт вопросы, чтобы ты проверила собственные убеждения. Вторая задаёт вопросы, чтобы ты пришла к нужному ей выводу. Как человек может понять, с какой из этих систем он взаимодействует?", "blindspots": "Какие слепые зоны способен обнаружить ИИ, но не способен обнаружить другой человек?", "responsibility": "Если человек принимает рекомендацию ИИ, но не способен самостоятельно оценить её правильность, можно ли считать это решение действительно человеческим?", "evidence": "По каким критериям мы оценим результат: действительно ли человек приобрёл новые знания, а не просто воспроизвёл услышанное?"};
+Object.entries(day1Dialogue).forEach(([id,d])=>{systemQuestions[id]=d.question});
+day3Nodes.forEach(n=>{systemQuestions[n.id]=n.question});
+day4Nodes.forEach(n=>{systemQuestions[n.id]=n.question});
+
+const themes=[
+ {ids:['preferences','sparring','sovereignty'],text:'Цели: формирование желаний → интеллектуальный спарринг → право окончательного решения.'},
+ {ids:['augmentation','performance','selfgrowth'],text:'Развитие: когнитивная опора → результат и способность → превосходство над собой.'},
+ {ids:['trust','diversity','assessment'],text:'Автономия: доверие и проверка → множество источников → независимая экспертиза.'},
+ {ids:['agency','complexity','boundaries'],text:'Границы: двойная агентность → сложность мира → границы возможностей.'},
+ {ids:['revision','friction','refusal'],text:'Право отказаться: взаимный пересмотр → когнитивное сопротивление → право отказаться.'},
+ {ids:['validation','assessment','individuality','sparring','external-evidence','independent-review','independent-from-self','hybrid-review','shared-model','human-choice'],text:'Независимость суждения: внешнее свидетельство → независимый эксперт → человек и ИИ в экспертизе → способ использования ИИ. Связи — исследовательская гипотеза.'}];
+const daySymbol=['circle','diamond','roundRect','triangle'],dayColors=[INK,MUTED,BLUE,MUTED];
+const featured=new Set([...themes.slice(0,5).flatMap(t=>t.ids),'external-evidence','hybrid-review','human-choice']);
+const overviewNodes=[...([day1Nodes,day2Nodes,day3Nodes].flatMap((day,i)=>{const marks=themes.slice(0,5).map(t=>t.ids[i]),rest=day.filter(n=>!marks.includes(n.id));let j=0,k=0;return Array.from({length:12},(_,p)=>[0,2,4,7,9].includes(p)?((id)=>day.find(n=>n.id===id))(marks[j++]):rest[k++]).map(n=>({...n,day:i+1}));})),...day4Nodes.map(n=>({...n,day:4}))];
+const overviewLinks=[...day1Edges,...day2Edges,...day3Edges,...day4Edges];const overviewCross=[...themes.slice(0,5).flatMap((t,i)=>t.ids.slice(1).map((id,j)=>({source:t.ids[j],target:id,theme:i}))),...[{"source":"validation","target":"external-evidence","theme":5},{"source":"assessment","target":"hybrid-review","theme":5},{"source":"individuality","target":"shared-model","theme":5},{"source":"sparring","target":"human-choice","theme":5}]];let overviewTheme=-1,dayFilter=0;
+const dayEdgesByDay=[day1Edges,day2Edges,day3Edges,day4Edges];
+const dayNames=['Интеллектуальное партнёрство','Самостоятельность мышления','Самоопределение и развитие','Независимость суждения · 24 декабря 2026'];
+const indicesForDay=day=>overviewNodes.map((n,i)=>n.day===day?i:-1).filter(i=>i>=0);
+function themeButtons(){document.querySelectorAll('#overview-themes button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.theme)===overviewTheme)));document.querySelector('#overview-insight').textContent=overviewTheme>=0?themes[overviewTheme].text:dayFilter?'День '+dayFilter+' · остальные дни приглушены':themes.length+' гипотез · '+overviewCross.length+' связей между днями';}
+function overviewRelated(){const id=nodes[selected]?.id,ids=new Set();if(dayFilter)nodes.filter(n=>n.day===dayFilter).forEach(n=>ids.add(n.id));if(overviewTheme>=0)themes[overviewTheme].ids.forEach(x=>ids.add(x));else if(!allLinks&&id){ids.add(id);[...overviewLinks,...overviewCross.map(l=>[l.source,l.target])].forEach(([a,b])=>{if(a===id||b===id){ids.add(a);ids.add(b)}});const t=themes.find(t=>t.ids.includes(id));if(t)t.ids.forEach(x=>ids.add(x));}return ids}
+function overviewLabelPosition(i,n,small){const angle=2*Math.PI*i/n,x=Math.cos(angle),y=Math.sin(angle);if(small)return Math.abs(x)>.60?(x>0?'left':'right'):(y>0?'top':'bottom');return Math.abs(y)>.88?(y>0?'bottom':'top'):(x>0?'right':'left');}
+function drawOverview(){const small=compact.matches,focused=dayFilter>0||overviewTheme>=0||!allLinks&&selected!==null,near=overviewRelated(),id=nodes[selected]?.id;
+ const cross=overviewCross.map(l=>{const on=overviewTheme>=0?l.theme===overviewTheme:dayFilter>0?nodes.find(n=>n.id===l.source).day===dayFilter||nodes.find(n=>n.id===l.target).day===dayFilter:!focused||near.has(l.source)&&near.has(l.target);return {source:l.source,target:l.target,lineStyle:{width:on?1.9:1,color:BLUE,opacity:on?.97:.10,curveness:.12}}});
+ const within=overviewLinks.map(([source,target])=>{const on=focused&&overviewTheme<0&&!allLinks&&(source===id||target===id);const inDay=dayFilter>0&&nodes.find(n=>n.id===source).day===dayFilter;return {source,target,lineStyle:{width:on?1.8:inDay?1.3:1,color:on?BLUE:RULE,opacity:on?.95:inDay?.95:focused?.12:.65,curveness:.28}}});
+ chart.setOption({animationDuration:reduceMotion.matches?0:280,animationDurationUpdate:reduceMotion.matches?0:220,tooltip:{show:true,confine:true,formatter:p=>p.dataType==='node'?p.name:''},series:[{type:'graph',layout:'circular',circular:{rotateLabel:false},left:small?35:100,right:small?35:100,top:small?38:65,bottom:small?38:65,roam:false,
+ data:nodes.map((n,i)=>({id:n.id,name:n.name,symbol:daySymbol[n.day-1],symbolSize:featured.has(n.id)?18:12,itemStyle:{color:overviewTheme>=0&&near.has(n.id)||!allLinks&&n.id===id?BLUE:dayColors[n.day-1],opacity:focused&&!near.has(n.id)?.18:1,borderColor:PAPER,borderWidth:n.id===id?2:0},label:{show:small?featured.has(n.id)&&focused&&near.has(n.id):focused?near.has(n.id):featured.has(n.id),position:overviewLabelPosition(i,nodes.length,small),distance:small?4:7,color:INK,fontFamily:'Source Sans 3',fontSize:small?10:12,lineHeight:13,fontWeight:500,backgroundColor:small?PAPER:'transparent',padding:small?[1,2]:0,formatter:()=>!small&&n.day===4?n.name:n.name.split(' ').join('\n')}})),labelLayout:{hideOverlap:dayFilter!==4||small},links:[...within,...cross],emphasis:{focus:'adjacency',lineStyle:{color:BLUE,opacity:1,width:2},label:{show:true,color:INK}},blur:{itemStyle:{opacity:.12},lineStyle:{opacity:.08}}}]});
+}
+
+function connectedIds(){if(currentDay===5)return overviewRelated();const id=nodes[selected]?.id,ids=new Set(id?[id]:[]);if(id)edgePairs.forEach(([a,b])=>{if(a===id)ids.add(b);if(b===id)ids.add(a)});return ids}
+function makeLinks(){const id=nodes[selected]?.id;return edgePairs.map(([source,target])=>{const focused=!allLinks&&id,related=source===id||target===id;return {source,target,lineStyle:{width:focused&&related?1.9:1.15,color:focused&&related?BLUE:RULE,opacity:focused?(related?.95:.23):.88,curveness:.28}}})}
+function draw(){
+ if(currentDay===5){drawOverview();return;}
+ const related=connectedIds(),id=nodes[selected]?.id;
+ chart.setOption({animationDuration:reduceMotion.matches?0:280,animationDurationUpdate:reduceMotion.matches?0:220,animationEasing:'quadraticOut',
+ tooltip:{show:false},
+ series:[{type:'graph',layout:'circular',circular:{rotateLabel:false},
+ left:compact.matches?24:wide.matches?83:125,right:compact.matches?24:wide.matches?83:125,top:40,bottom:40,roam:false,
+ data:nodes.map((n,i)=>({id:n.id,name:n.name,value:1,symbol:daySymbol[currentDay-1],symbolSize:compact.matches?28:18,
+ itemStyle:{color:n.id===id?BLUE:fill[n.group],borderWidth:n.id===id?2:0,borderColor:PAPER,opacity:!allLinks&&id&&!related.has(n.id)?.42:1},
+ label:compact.matches?{show:true,position:'inside',formatter:String(i+1),fontSize:12,color:fill[n.group]===INK||fill[n.group]===BLUE?PAPER:INK}:
+ {show:true,position:i<3||i>8?'right':'left',distance:8,color:INK,fontFamily:'Source Sans 3',fontSize:wide.matches?12:14,fontWeight:600,formatter:()=>n.name.split(' ').join('\n') }})),
+ links:makeLinks(),emphasis:{focus:'adjacency',lineStyle:{color:BLUE,opacity:1,width:2},itemStyle:{borderColor:BLUE,borderWidth:2},label:{show:true,color:INK,fontSize:14,fontWeight:700}},blur:{itemStyle:{opacity:.12},lineStyle:{opacity:.08}},lineStyle:{curveness:.28}}]});
+}
+function rebuildConcepts(){
+ concepts.replaceChildren();const picker=document.querySelector("#idea-picker");picker.replaceChildren(new Option("Выбрать идею", ""));let optgroup=null;
+ nodes.forEach((n,i)=>{
+ if(dayFilter&&n.day!==dayFilter)return;
+ if(!optgroup||Number(optgroup.dataset.day)!==n.day){optgroup=document.createElement("optgroup");optgroup.label="День "+n.day;optgroup.dataset.day=n.day;picker.append(optgroup)}if(optgroup)optgroup.append(new Option(n.name,String(i)));
+ if(currentDay===5&&!dayFilter&&(i===0||nodes[i-1].day!==n.day)){const heading=document.createElement("div");heading.className="overview-group";heading.textContent="ДЕНЬ "+n.day;concepts.append(heading);}
+ const b=document.createElement('button');b.type='button';b.dataset.index=i;b.setAttribute('aria-pressed','false');
+ const dot=document.createElement('span');dot.className='dot day-dot-'+(n.day||currentDay);dot.style.background=currentDay===5?dayColors[n.day-1]:fill[n.group];
+ const label=document.createElement('span');label.className='label'; label.textContent=(compact.matches?String(dayFilter?indicesForDay(dayFilter).indexOf(i)+1:i+1)+'. ':'')+n.name;
+ const chev=document.createElement('span');chev.className='chev';chev.textContent='↗';chev.setAttribute('aria-hidden','true');
+ b.append(dot,label,chev);b.addEventListener('click',()=>selectConcept(i));concepts.append(b);
+ });
+}
+function animateLayer(){const el=document.querySelector(activeLayer==='dialogue'?'#dialogue-layer':'#research-layer');el.classList.remove('entering');void el.offsetWidth;el.classList.add('entering')}
+function setLayer(layer){
+ activeLayer=layer;
+ document.querySelector('#dialogue-layer').hidden=layer!=='dialogue';
+ document.querySelector('#research-layer').hidden=layer!=='research';
+ document.querySelectorAll('.popup-tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layer===layer)));
+ animateLayer();
+}
+function selectConcept(i){if(currentDay===5){allLinks=false;overviewTheme=-1;themeButtons();document.querySelector("#all-links").setAttribute("aria-pressed","false")}showQuote(i)}
+function showQuote(i,preserveLayer=false){
+ if(i<0||i>=nodes.length)return;
+ selected=i;const n=nodes[i];document.querySelector("#idea-picker").value=String(i);
+ if((!popup.open&&!preserveLayer)||!n.quote&&activeLayer==='dialogue')activeLayer=n.quote?'dialogue':'research';
+ document.querySelector('#popup-description').textContent=n.desc;
+ document.querySelector('#popup-terms').textContent=n.terms;
+ setLayer(activeLayer);
+ const related=connectedIds();[...concepts.querySelectorAll("button")].forEach(b=>{const j=Number(b.dataset.index);b.setAttribute('aria-pressed',String(j===i));b.classList.toggle('related',!allLinks&&j!==i&&related.has(nodes[j].id))});
+ document.querySelector('#popup-title').textContent=n.name;
+ const q=document.querySelector('#popup-quote'),source=document.querySelector('#popup-source'),status=document.querySelector('#popup-status');
+ q.hidden=!n.quote;source.hidden=!n.quote;status.hidden=!!n.quote;document.querySelector('#popup-question-block').hidden=!systemQuestions[n.id];document.querySelector('#popup-question').textContent=systemQuestions[n.id]||'';
+ q.textContent=n.quote?'«'+n.quote+'»':'';
+ source.textContent=n.quote?((n.day||currentDay)===4?'Юлия Чернышева · День 4 · 24.12.2026 · редакция ответа':(n.day||currentDay)===3?'Юлия Чернышева · День 3 · редакция устной речи':(n.day||currentDay)===1?'Юлия Чернышева · День 1 · редакция устной речи':'Юлия Чернышева · День 2 · ответ '+quoteQuestion[n.id]+' · редакция устной речи'):'';
+ const inDay=dayFilter&&n.day===dayFilter,dayIndices=inDay?indicesForDay(dayFilter):[],dayPos=dayIndices.indexOf(i);document.querySelector('#popup-index').textContent=inDay?(dayPos+1)+' / '+dayIndices.length:(i+1)+' / '+nodes.length;
+ document.querySelector('#prev-quote').disabled=inDay?dayPos===0:i===0;document.querySelector('#next-quote').disabled=inDay?dayPos===dayIndices.length-1:i===nodes.length-1;
+ if(!popup.open){if(wide.matches)popup.setAttribute('open','');else popup.showModal()}
+ draw();animateLayer();
+}
+function setDay(day){
+ if(popup.open)popup.close();
+ document.querySelectorAll('.daynav button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.day)===day)));
+ document.querySelector('#day-layout').hidden=day===6;document.querySelector('#dynamics').hidden=day!==6;
+ if(day===6){currentDay=6;return;}
+ const wasOverview=currentDay===5;currentDay=5;dayFilter=day===5?0:day;overviewTheme=-1;allLinks=true;selected=null;
+ document.querySelector('#day-layout').dataset.mode='overview';document.querySelector('#overview-themes').hidden=false;document.querySelector('#overview-insight').hidden=false;document.querySelector('#overview-legend').hidden=false;document.querySelector('#daily-legend').hidden=true;
+ nodes=overviewNodes;edgePairs=[...overviewLinks,...overviewCross.map(l=>[l.source,l.target])];
+ document.querySelector('#all-links').setAttribute('aria-pressed','true');
+ document.querySelector('#day-heading').textContent=dayFilter?dayNames[dayFilter-1]:'Единый граф · четыре дня';
+ document.querySelector('#day-count').textContent=dayFilter?indicesForDay(dayFilter).length+' понятий / '+dayEdgesByDay[dayFilter-1].length+' связей внутри дня':overviewNodes.length+' понятий / '+(overviewLinks.length+overviewCross.length)+' связи';
+ themeButtons();rebuildConcepts();if(!wasOverview)chart.resize();if(wide.matches)showQuote(dayFilter?indicesForDay(dayFilter)[0]:0);else draw();
+}
+document.querySelectorAll('[data-jump-day]').forEach(b=>b.addEventListener('click',()=>{setDay(Number(b.dataset.jumpDay));showQuote(nodes.findIndex(n=>n.id===b.dataset.jumpNode));document.querySelector('.daynav').scrollIntoView({block:'start',behavior:reduceMotion.matches?'instant':'smooth'})}));
+document.querySelectorAll('.daynav button').forEach(b=>b.addEventListener('click',()=>setDay(Number(b.dataset.day))));
+document.querySelectorAll('.popup-tabs button').forEach(b=>b.addEventListener('click',()=>setLayer(b.dataset.layer)));
+document.querySelector('#idea-picker').addEventListener('change',e=>{if(e.target.value!=='')selectConcept(Number(e.target.value))});
+document.querySelector('#overview-themes').addEventListener('click',e=>{const b=e.target.closest('button[data-theme]');if(!b)return;const t=Number(b.dataset.theme);if(dayFilter)setDay(5);overviewTheme=t;allLinks=false;themeButtons();document.querySelector('#all-links').setAttribute('aria-pressed','false');const id=themes[overviewTheme].ids[0];showQuote(nodes.findIndex(n=>n.id===id))});
+document.querySelector('#all-links').addEventListener('click',()=>{if(currentDay===5){overviewTheme=-1;themeButtons()}allLinks=!allLinks;document.querySelector('#all-links').setAttribute('aria-pressed',String(allLinks));if(selected!==null){const related=connectedIds();[...concepts.querySelectorAll("button")].forEach(b=>{const j=Number(b.dataset.index);b.classList.toggle('related',!allLinks&&j!==selected&&related.has(nodes[j].id))})}draw()});
+document.querySelector('#close-popup').addEventListener('click',()=>popup.close());
+document.querySelector('#prev-quote').addEventListener('click',()=>showQuote(selected-1));
+document.querySelector('#next-quote').addEventListener('click',()=>showQuote(selected+1));
+popup.addEventListener('click',e=>{if(!wide.matches&&e.target===popup){const r=popup.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)popup.close()}});
+popup.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();if(!document.querySelector('#prev-quote').disabled)showQuote(selected-1)}else if(e.key==='ArrowRight'){e.preventDefault();if(!document.querySelector('#next-quote').disabled)showQuote(selected+1)}});
+chart.on('click',p=>{if(p.dataType==='node')selectConcept(nodes.findIndex(n=>n.id===p.data.id))});
+compact.addEventListener('change',()=>{if(currentDay===6)return;chart.resize();rebuildConcepts();draw()});
+wide.addEventListener('change',()=>{if(currentDay===6)return;if(popup.open)popup.close();chart.resize();if(wide.matches)showQuote(selected??(dayFilter?indicesForDay(dayFilter)[0]:0),true);else draw()});
+addEventListener('resize',()=>chart.resize());
+setDay(5);
+</script>
+</body>
+</html>
