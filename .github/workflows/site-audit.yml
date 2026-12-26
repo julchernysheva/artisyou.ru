@@ -1,0 +1,86 @@
+name: ART IS YOU site audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 5 * * 1'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/site-audit.yml']
+permissions: {}
+concurrency: live-site-audit
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check live pages, links, images and HTML
+        run: |
+          mkdir -p reports
+          python3 -m venv .venv
+          .venv/bin/pip install -q beautifulsoup4==4.13.4 html5lib==1.1 requests==2.32.5
+          .venv/bin/python - <<'PY'
+          import os, requests, html5lib, json, time
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin, urlsplit, urldefrag
+          root='https://artisyou.ru/'
+          queue=[root]
+          images=set()
+          links=set()
+          issues=[]
+          session=requests.Session()
+          def local(url):
+              return urlsplit(url).netloc in ('artisyou.ru','www.artisyou.ru') and urlsplit(url).scheme in ('http','https')
+          def check(url,page=False):
+              time.sleep(.15)
+              try:
+                  with session.get(url,timeout=10,stream=True) as r:
+                      r.raise_for_status()
+                      mime=r.headers.get('Content-Type','')
+                      if url in images and not mime.startswith('image/'):
+                          issues.append([url,'Expected image',mime])
+                      if page and 'text/html' in mime:
+                          return r.content
+              except requests.RequestException as e:
+                  issues.append([url,str(e)])
+          seen=set()
+          while queue and len(seen)<25:
+              url=queue.pop(0)
+              if url in seen: continue
+              seen.add(url)
+              data=check(url,True)
+              if not data: continue
+              parser=html5lib.HTMLParser()
+              parser.parse(data)
+              for pos,code,details in parser.errors:
+                  issues.append([url,pos,code,details])
+              doc=BeautifulSoup(data,'html.parser')
+              for tag in doc.select('a[href],img[src]'):
+                  dest=urldefrag(urljoin(url,tag.get('href') or tag.get('src') or ''))[0]
+                  if not local(dest): continue
+                  links.add(dest)
+                  if tag.name=='img': images.add(dest)
+                  elif urlsplit(dest).path.endswith(('/','.html')): queue.append(dest)
+          targets=sorted(links-seen,key=lambda x:(x not in images,x))[:300]
+          for url in targets: check(url)
+          with open('reports/site.json','w') as f:
+              json.dump(dict(pages=sorted(seen),resources=targets,issues=issues),f,ensure_ascii=False,indent=2,default=str)
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              print(f'Страниц и адресов обхода: {len(seen)}. Дополнительных ссылок и изображений: {len(targets)}. Замечаний: {len(issues)}. Подробности в site.json.\n',file=f)
+          if issues: print('::warning::See site.json for HTML and resource findings')
+          PY
+      - name: Mobile performance, accessibility and SEO
+        if: always()
+        run: |
+          mkdir -p reports
+          npx --yes lighthouse@12.8.2 https://artisyou.ru/ --quiet --chrome-flags="--headless" --only-categories=performance,accessibility,seo --output=html --output=json --output-path=reports/mobile
+          node <<'JS' >> "$GITHUB_STEP_SUMMARY"
+          const report=require('./reports/mobile.report.json')
+          for(const [key,c] of Object.entries(report.categories)) console.log('- '+key+': '+Math.round(c.score*100)+'/100')
+          for(const k of ['largest-contentful-paint','cumulative-layout-shift','viewport']) console.log('- '+k+': '+(report.audits[k]?.displayValue ?? report.audits[k]?.score ?? 'n/a'))
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: site-reports
+          path: reports/
+          retention-days: 30
