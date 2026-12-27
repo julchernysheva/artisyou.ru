@@ -12,3 +12,9 @@ body[data-project-top="godbot"] .ay-project-data .godbot-research__credit dl>div
 body[data-project-top="godbot"] .ay-project-data .godbot-research__credit dl>.godbot-research__credit-authors{grid-column:1/-1}
 body[data-project-top="godbot"] .ay-project-data .godbot-research__credit dd{overflow-wrap:anywhere}
 @media(max-width:768px){body[data-project-top="godbot"] .ay-project-data .godbot-research__credit dl{grid-template-columns:1fr;gap:16px}body[data-project-top="godbot"] .ay-project-data .godbot-research__credit dl>.godbot-research__credit-authors{grid-column:auto}}
+
+/* Godbot 2026 credits / original 2018 archive disclosure. */
+body[data-project-top="godbot"] .ay-project-data .godbot-research__archive-credits{margin-top:20px;border-top:1px solid var(--rule);padding-top:12px;min-width:0}
+body[data-project-top="godbot"] .ay-project-data .godbot-research__archive-credits>summary{cursor:pointer;color:var(--ay-muted,#695e58);font:500 12px/16px "Source Sans 3",sans-serif;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
+body[data-project-top="godbot"] .ay-project-data .godbot-research__archive-credits>.godbot-research__archive-names{margin:12px 0 0;font:400 16px/1.5 "Source Sans 3",sans-serif;overflow-wrap:anywhere}
+body[data-project-top="godbot"] .ay-project-data .godbot-research__archive-credits>summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
